@@ -9,11 +9,13 @@ public class GameData
     public StageSaveData StageSave = new StageSaveData();
 
     public double Gold;
+    public double EarnedGold;
+    public RebirthSaveData Rebirth;
 
     public long LastSaveUtcTicks;
 
-    public List<SkillSaveData> SkillLevels;
     public int MaxSkillCount;
+    public List<SkillSaveData> SkillLevels;
 
     public void Normalize()
     {
@@ -27,7 +29,17 @@ public class GameData
 
         if (SkillLevels == null)
         {
-            SkillLevels = new List<SkillSaveData> { new SkillSaveData { Id = SkillIds.SwordAttack, Level = 1 } };
+            SkillLevels = CreateDefaultSkillLevels();
         }
+
+        if (Rebirth == null)
+        {
+            Rebirth = new RebirthSaveData();
+        }
+    }
+
+    public static List<SkillSaveData> CreateDefaultSkillLevels()
+    {
+        return new List<SkillSaveData> { new SkillSaveData { Id = SkillIds.SwordAttack, Level = 1 } };
     }
 }

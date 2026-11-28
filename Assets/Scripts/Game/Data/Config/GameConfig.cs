@@ -7,6 +7,7 @@ public class GameConfig : IValidatable
     public StageConfig Stage { get; set; } = new StageConfig();
     public BlockConfig Block { get; set; } = new BlockConfig();
     public SkillUnlockConfig SkillUnlock { get; set; } = new SkillUnlockConfig();
+    public RebirthConfig Rebirth { get; set; } = new RebirthConfig();
 
     [OnDeserialized]
     private void OnDeserialized(StreamingContext context)
@@ -15,6 +16,7 @@ public class GameConfig : IValidatable
         Stage ??= new StageConfig();
         Block ??= new BlockConfig();
         SkillUnlock ??= new SkillUnlockConfig();
+        Rebirth ??= new RebirthConfig();
     }
 
     public List<string> Validate()
@@ -25,6 +27,7 @@ public class GameConfig : IValidatable
         AddSectionErrors(errors, nameof(Stage), Stage.Validate());
         AddSectionErrors(errors, nameof(Block), Block.Validate());
         AddSectionErrors(errors, nameof(SkillUnlock), SkillUnlock.Validate());
+        AddSectionErrors(errors, nameof(Rebirth), Rebirth.Validate());
 
         return errors;
     }

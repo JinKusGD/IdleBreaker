@@ -12,10 +12,12 @@ public class StageManager : MonoBehaviour
 
     public static StageManager Instance { get; private set; }
 
-    public int AliveCount => _blockField.AliveCount;
     public int GridSize => _blockField.GridSize;
 
     public event Action BlocksChanged;
+
+    private bool _isRebirthing;
+    private int _rebirthVersion;
 
     private void Awake()
     {
@@ -77,6 +79,47 @@ public class StageManager : MonoBehaviour
         return _blockField.GetNormalizedPosition(worldPosition);
     }
 
+    public async UniTask<bool> RebirthAsync(bool unlockAbility)
+    {
+        if (_isRebirthing || !RebirthService.CanRebirth) { return false; }
+
+        _isRebirthing = true;
+
+        CancellationToken token = this.GetCancellationTokenOnDestroy();
+        UIManager uiManager = UIManager.Instance;
+        ScreenFader fader = null;
+
+        if (uiManager != null)
+        {
+            fader = await uiManager.ShowAsync<ScreenFader>();
+        }
+
+        if (fader != null)
+        {
+            await fader.FadeInAsync(token);
+        }
+
+        bool isRebirthed = RebirthService.TryRebirth(unlockAbility);
+
+        if (isRebirthed)
+        {
+            _rebirthVersion++;
+        }
+
+        if (isRebirthed)
+        {
+            await _background.ApplyStageAsync(ModelManager.Instance.StageModel.Stage, token);
+        }
+
+        if (fader != null)
+        {
+            await fader.FadeOutAsync(token);
+        }
+
+        _isRebirthing = false;
+        return isRebirthed;
+    }
+
     private void OnBlocksChanged()
     {
         ModelManager.Instance.StageModel.AliveBlockCount = _blockField.AliveCount;
@@ -108,11 +151,15 @@ public class StageManager : MonoBehaviour
 
     private async UniTaskVoid GoToNextStageAsync(CancellationToken token)
     {
+        int rebirthVersion = _rebirthVersion;
+
         await UniTask.Delay(TimeSpan.FromSeconds(DataManager.Instance.Config.Stage.NextStageDelay), cancellationToken: token);
 
         GameManager gameManager = GameManager.Instance;
 
         if (gameManager == null) { return; }
+
+        if (_isRebirthing || rebirthVersion != _rebirthVersion) { return; }
 
         StageModel stageModel = ModelManager.Instance.StageModel;
         int clearedChapter = stageModel.Chapter;

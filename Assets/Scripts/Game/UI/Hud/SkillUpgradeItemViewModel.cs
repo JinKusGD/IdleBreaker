@@ -8,6 +8,7 @@ public class SkillUpgradeItemViewModel : INotifyPropertyChanged, IDisposable
     private static readonly PropertyChangedEventArgs CanUpgradeChangedArgs = new PropertyChangedEventArgs(nameof(CanUpgrade));
     private static readonly PropertyChangedEventArgs UseProgressChangedArgs = new PropertyChangedEventArgs(nameof(UseProgress));
     private static readonly PropertyChangedEventArgs DpsTextChangedArgs = new PropertyChangedEventArgs(nameof(DpsText));
+    private static readonly PropertyChangedEventArgs CostTextChangedArgs = new PropertyChangedEventArgs(nameof(CostText));
 
     private readonly SkillData _data;
 
@@ -15,6 +16,7 @@ public class SkillUpgradeItemViewModel : INotifyPropertyChanged, IDisposable
     private CurrencyModel _currencyModel;
     private PlayerModel _playerModel;
     private ISkillStatsModel _stats;
+    private RebirthModel _rebirthModel;
 
     private bool _canUpgrade;
 
@@ -75,7 +77,7 @@ public class SkillUpgradeItemViewModel : INotifyPropertyChanged, IDisposable
                 return 0;
             }
 
-            return _data.GetUpgradeCost(Level);
+            return Math.Ceiling(_data.GetUpgradeCost(Level) * RebirthModifiers.CostMultiplier);
         }
     }
 
@@ -170,6 +172,9 @@ public class SkillUpgradeItemViewModel : INotifyPropertyChanged, IDisposable
         _skillModel.UseCountChanged += OnUseCountChanged;
         _currencyModel.PropertyChanged += OnCurrencyModelPropertyChanged;
 
+        _rebirthModel = ModelManager.Instance.RebirthModel;
+        _rebirthModel.AbilityLevelChanged += OnRebirthAbilityLevelChanged;
+
         _canUpgrade = EvaluateCanUpgrade();
     }
 
@@ -198,6 +203,12 @@ public class SkillUpgradeItemViewModel : INotifyPropertyChanged, IDisposable
         {
             _stats.PropertyChanged -= OnStatsPropertyChanged;
             _stats = null;
+        }
+
+        if (_rebirthModel != null)
+        {
+            _rebirthModel.AbilityLevelChanged -= OnRebirthAbilityLevelChanged;
+            _rebirthModel = null;
         }
 
         _canUpgrade = false;
@@ -266,6 +277,14 @@ public class SkillUpgradeItemViewModel : INotifyPropertyChanged, IDisposable
                 RefreshCanUpgrade();
                 break;
         }
+    }
+
+    private void OnRebirthAbilityLevelChanged(string abilityId)
+    {
+        if (abilityId != RebirthAbilityIds.CostReduction) { return; }
+
+        PropertyChanged?.Invoke(this, CostTextChangedArgs);
+        RefreshCanUpgrade();
     }
 
     private void RefreshCanUpgrade()

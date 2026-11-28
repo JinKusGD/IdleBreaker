@@ -93,6 +93,9 @@ public class SkillUpgradeItemView : MonoBehaviour
             case nameof(SkillUpgradeItemViewModel.DpsText):
                 RefreshDps();
                 break;
+            case nameof(SkillUpgradeItemViewModel.CostText):
+                RefreshLevel();
+                break;
         }
     }
 
@@ -109,6 +112,7 @@ public class SkillUpgradeItemView : MonoBehaviour
         _icon.enabled = icon != null;
 
         _nameText.text = _viewModel.Name;
+
         RefreshLevel();
         RefreshProgress();
         RefreshDps();

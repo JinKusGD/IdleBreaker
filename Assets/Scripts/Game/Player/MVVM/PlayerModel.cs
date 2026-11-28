@@ -20,9 +20,12 @@ public class PlayerModel : ObservableModel
         set => SetProperty(ref _attackPower, value, AttackPowerChangedArgs);
     }
 
+    public double BaseAttackPower { get; }
+
     public PlayerModel(float moveSpeed, double attackPower)
     {
         _moveSpeed = moveSpeed;
         _attackPower = attackPower;
+        BaseAttackPower = attackPower;
     }
 }

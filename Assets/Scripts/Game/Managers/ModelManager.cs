@@ -22,6 +22,9 @@ public sealed class ModelManager
     public StageModel StageModel { get; } = new StageModel();
     public SkillModel SkillModel { get; } = new SkillModel();
     public SwordAttackModel SwordAttackModel { get; } = new SwordAttackModel();
+    public RebirthModel RebirthModel { get; } = new RebirthModel();
+
+    private ModelManager() { }
 
     public bool TryGetSkillStats(string skillId, out ISkillStatsModel stats)
     {
@@ -34,8 +37,6 @@ public sealed class ModelManager
 
         return stats != null;
     }
-
-    private ModelManager() { }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetInstance()

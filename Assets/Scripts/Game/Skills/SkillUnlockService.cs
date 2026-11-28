@@ -25,7 +25,7 @@ public static class SkillUnlockService
 
     public static double Cost
     {
-        get { return Config.GetUnlockCost(SkillModel.OwnedSkillIds.Count); }
+        get { return Math.Ceiling(Config.GetUnlockCost(SkillModel.OwnedSkillIds.Count) * RebirthModifiers.CostMultiplier); }
     }
 
     public static bool CanUnlock

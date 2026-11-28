@@ -9,6 +9,7 @@ public class SkillUnlockButtonViewModel : INotifyPropertyChanged, IDisposable
 
     private SkillModel _skillModel;
     private CurrencyModel _currencyModel;
+    private RebirthModel _rebirthModel;
 
     private bool _canUnlock;
 
@@ -37,6 +38,9 @@ public class SkillUnlockButtonViewModel : INotifyPropertyChanged, IDisposable
         _skillModel.PropertyChanged += OnSkillModelPropertyChanged;
         _currencyModel.PropertyChanged += OnCurrencyModelPropertyChanged;
 
+        _rebirthModel = ModelManager.Instance.RebirthModel;
+        _rebirthModel.AbilityLevelChanged += OnRebirthAbilityLevelChanged;
+
         _canUnlock = SkillUnlockService.CanUnlock;
     }
 
@@ -54,7 +58,22 @@ public class SkillUnlockButtonViewModel : INotifyPropertyChanged, IDisposable
             _currencyModel = null;
         }
 
+        if (_rebirthModel != null)
+        {
+            _rebirthModel.AbilityLevelChanged -= OnRebirthAbilityLevelChanged;
+            _rebirthModel = null;
+        }
+
         PropertyChanged = null;
+    }
+
+    // [환생]
+    private void OnRebirthAbilityLevelChanged(string abilityId)
+    {
+        if (abilityId != RebirthAbilityIds.CostReduction) { return; }
+
+        PropertyChanged?.Invoke(this, CostTextChangedArgs);
+        UpdateCanUnlock();
     }
 
     private void OnSkillModelPropertyChanged(object sender, PropertyChangedEventArgs e)

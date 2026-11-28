@@ -140,7 +140,7 @@ public class BlockField : MonoBehaviour
 
     private void OnCellBroken(Block cell)
     {
-        ModelManager.Instance.CurrencyModel.AddGold(cell.Gold);
+        ModelManager.Instance.CurrencyModel.EarnGold(cell.Gold * RebirthModifiers.GoldMultiplier);
     }
 
     private void OnSplitRequested(Block cell, int splitBlockKey)

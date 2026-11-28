@@ -81,7 +81,7 @@ public class GameManager : MonoBehaviour
         SaveStorage.Write(_data);
     }
 
-    public void ChangeStage(int chapter, int stage)
+    public void ChangeStage(int chapter, int stage, bool forceChapterChanged = false)
     {
         StageModel stageModel = ModelManager.Instance.StageModel;
         int previousChapter = stageModel.Chapter;
@@ -89,7 +89,7 @@ public class GameManager : MonoBehaviour
         stageModel.ChangeStage(chapter, stage);
         _data.StageSave = new StageSaveData();
 
-        if (stageModel.Chapter != previousChapter)
+        if (forceChapterChanged || stageModel.Chapter != previousChapter)
         {
             ChapterChanged?.Invoke();
         }
@@ -97,18 +97,39 @@ public class GameManager : MonoBehaviour
         StageChanged?.Invoke();
     }
 
+    public void ResetForRebirth()
+    {
+        if (!IsLoaded) { return; }
+
+        ModelManager.Instance.CurrencyModel.Load(0, 0);
+
+        _data.SkillLevels = GameData.CreateDefaultSkillLevels();
+        _data.MaxSkillCount = 0;
+
+        ApplySkillToModel();
+
+        ChangeStage(1, 1, true);
+        Save();
+    }
+
     private void ApplyToModels()
     {
         ApplyCurrencyToModel();
         ApplyStageToModel();
+        ApplyRebirthToModel();
         ApplySkillToModel();
+    }
+
+    private void ApplyRebirthToModel()
+    {
+        ModelManager.Instance.RebirthModel.Load(_data.Rebirth);
     }
 
     private void ApplyCurrencyToModel()
     {
         CurrencyModel currencyModel = ModelManager.Instance.CurrencyModel;
 
-        currencyModel.Load(_data.Gold);
+        currencyModel.Load(_data.Gold, _data.EarnedGold);
     }
 
     private void ApplyStageToModel()
@@ -122,7 +143,7 @@ public class GameManager : MonoBehaviour
     {
         SkillModel skillModel = ModelManager.Instance.SkillModel;
 
-        int maxSkillCount = _data.MaxSkillCount > 0 ? _data.MaxSkillCount : DataManager.Instance.Config.SkillUnlock.InitialMaxCount;
+        int maxSkillCount = _data.MaxSkillCount > 0 ? _data.MaxSkillCount : DataManager.Instance.Config.SkillUnlock.InitialMaxCount + RebirthModifiers.SkillSlotBonus;
 
         skillModel.Load(_data.SkillLevels, maxSkillCount);
 
@@ -130,6 +151,8 @@ public class GameManager : MonoBehaviour
         {
             ModelManager.Instance.SwordAttackModel.Load(swordAttackData);
         }
+
+        RebirthModifiers.ApplyToStats();
     }
 
     private void CollectFromModels()
@@ -137,6 +160,12 @@ public class GameManager : MonoBehaviour
         CollectCurrencyFromModel();
         CollectStageFromModel();
         CollectSkillFromModel();
+        CollectRebirthFromModel();
+    }
+
+    private void CollectRebirthFromModel()
+    {
+        _data.Rebirth = ModelManager.Instance.RebirthModel.CreateSaveData();
     }
 
     private void CollectCurrencyFromModel()
@@ -144,6 +173,7 @@ public class GameManager : MonoBehaviour
         CurrencyModel currencyModel = ModelManager.Instance.CurrencyModel;
 
         _data.Gold = currencyModel.Gold;
+        _data.EarnedGold = currencyModel.EarnedGold;
     }
 
     private void CollectStageFromModel()
