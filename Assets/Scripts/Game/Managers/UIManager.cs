@@ -13,7 +13,7 @@ public class UIManager : MonoBehaviour
     public static UIManager Instance { get; private set; }
 
     private readonly Dictionary<Type, UIView> _views = new Dictionary<Type, UIView>();
-    private readonly Dictionary<Type, UniTask<UIView>> _loadingViews = new Dictionary<Type, UniTask<UIView>>();
+    private readonly Dictionary<Type, UniTaskCompletionSource<UIView>> _loadingViews = new Dictionary<Type, UniTaskCompletionSource<UIView>>();
     private readonly Dictionary<Type, int> _ownerSceneHandles = new Dictionary<Type, int>();
     private readonly List<Type> _releaseBuffer = new List<Type>();
 
@@ -140,15 +140,31 @@ public class UIManager : MonoBehaviour
 
         Type type = typeof(T);
 
-        if (!_loadingViews.TryGetValue(type, out UniTask<UIView> loading))
+        if (!_loadingViews.TryGetValue(type, out UniTaskCompletionSource<UIView> loading))
         {
-            loading = CreateAsync(type).Preserve();
+            loading = new UniTaskCompletionSource<UIView>();
             _loadingViews.Add(type, loading);
+            LoadAsync(type, loading).Forget();
         }
 
-        UIView view = await loading;
+        UIView view = await loading.Task;
 
         return view as T;
+    }
+
+    private async UniTaskVoid LoadAsync(Type type, UniTaskCompletionSource<UIView> loading)
+    {
+        UIView view = null;
+
+        try
+        {
+            view = await CreateAsync(type);
+        }
+        finally
+        {
+            _loadingViews.Remove(type);
+            loading.TrySetResult(view);
+        }
     }
 
     private async UniTask<UIView> CreateAsync(Type type)
@@ -164,10 +180,6 @@ public class UIManager : MonoBehaviour
         catch (Exception e)
         {
             DebugUtility.LogError($"[{Tag}] Addressable '{address}' 을(를) 생성하지 못했습니다: {e.Message}", this);
-        }
-        finally
-        {
-            _loadingViews.Remove(type);
         }
 
         if (instance == null)
