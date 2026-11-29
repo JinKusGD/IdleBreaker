@@ -25,6 +25,7 @@ public static class AddressKeys
     {
         public const string BlockPrefix = "Sprite/Block/";
         public const string SkillIconPrefix = "Sprite/Skill/";
+        public const string EquipmentIconPrefix = "Sprite/Equipment/";
     }
 
     public static class Tiles

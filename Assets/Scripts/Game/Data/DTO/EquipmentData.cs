@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class EquipmentData : IValidatable
 {
@@ -8,7 +9,15 @@ public class EquipmentData : IValidatable
 
     public string Id { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
+    public string Icon { get; set; } = string.Empty;
     public double BaseValue { get; set; }
+
+    public string IconAddress
+    {
+        get { return AddressKeys.Sprites.EquipmentIconPrefix + Icon; }
+    }
+
+    public Sprite IconSprite { get; internal set; }
 
     private EquipmentSlot _slot;
     private EquipmentGrade _grade;

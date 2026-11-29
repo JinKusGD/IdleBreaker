@@ -1,11 +1,11 @@
 [
-  { "Id": "sword_normal", "Name": "낡은 검", "Slot": "Sword", "Grade": "Normal", "BaseValue": 0.1 },
-  { "Id": "sword_rare", "Name": "기사의 검", "Slot": "Sword", "Grade": "Rare", "BaseValue": 0.25 },
-  { "Id": "sword_unique", "Name": "용사의 검", "Slot": "Sword", "Grade": "Unique", "BaseValue": 0.5 },
-  { "Id": "helmet_normal", "Name": "가죽 투구", "Slot": "Helmet", "Grade": "Normal", "BaseValue": 0.1 },
-  { "Id": "helmet_rare", "Name": "기사의 투구", "Slot": "Helmet", "Grade": "Rare", "BaseValue": 0.25 },
-  { "Id": "helmet_unique", "Name": "용사의 투구", "Slot": "Helmet", "Grade": "Unique", "BaseValue": 0.5 },
-  { "Id": "shield_normal", "Name": "나무 방패", "Slot": "Shield", "Grade": "Normal", "BaseValue": 0.1 },
-  { "Id": "shield_rare", "Name": "기사의 방패", "Slot": "Shield", "Grade": "Rare", "BaseValue": 0.25 },
-  { "Id": "shield_unique", "Name": "용사의 방패", "Slot": "Shield", "Grade": "Unique", "BaseValue": 0.5 }
+  { "Id": "sword_normal", "Name": "낡은 검", "Icon": "SwordNormal", "Slot": "Sword", "Grade": "Normal", "BaseValue": 0.1 },
+  { "Id": "sword_rare", "Name": "기사의 검", "Icon": "SwordRare", "Slot": "Sword", "Grade": "Rare", "BaseValue": 0.25 },
+  { "Id": "sword_unique", "Name": "용사의 검", "Icon": "SwordUnique", "Slot": "Sword", "Grade": "Unique", "BaseValue": 0.5 },
+  { "Id": "helmet_normal", "Name": "가죽 투구", "Icon": "HelmetNormal", "Slot": "Helmet", "Grade": "Normal", "BaseValue": 0.1 },
+  { "Id": "helmet_rare", "Name": "기사의 투구", "Icon": "HelmetRare", "Slot": "Helmet", "Grade": "Rare", "BaseValue": 0.25 },
+  { "Id": "helmet_unique", "Name": "용사의 투구", "Icon": "HelmetUnique", "Slot": "Helmet", "Grade": "Unique", "BaseValue": 0.5 },
+  { "Id": "shield_normal", "Name": "나무 방패", "Icon": "ShieldNormal", "Slot": "Shield", "Grade": "Normal", "BaseValue": 0.1 },
+  { "Id": "shield_rare", "Name": "기사의 방패", "Icon": "ShieldRare", "Slot": "Shield", "Grade": "Rare", "BaseValue": 0.25 },
+  { "Id": "shield_unique", "Name": "용사의 방패", "Icon": "ShieldUnique", "Slot": "Shield", "Grade": "Unique", "BaseValue": 0.5 }
 ]
