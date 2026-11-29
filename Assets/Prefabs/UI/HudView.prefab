@@ -1090,6 +1090,7 @@ GameObject:
   - component: {fileID: 6988485274170874056}
   - component: {fileID: 7825412973918205570}
   - component: {fileID: 1400157706813378617}
+  - component: {fileID: 8561530742279430318}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -1199,6 +1200,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8561530742279430318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2364556866107687872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84e41f9871a1c1c4f9fd41f4713499b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsButtonView
+  _button: {fileID: 1400157706813378617}
 --- !u!1 &3012437953455087095
 GameObject:
   m_ObjectHideFlags: 0
@@ -2104,6 +2118,7 @@ GameObject:
   - component: {fileID: 1380958698470920582}
   - component: {fileID: 5336514440098232206}
   - component: {fileID: 3931890276785308266}
+  - component: {fileID: 5468547980417926090}
   m_Layer: 5
   m_Name: EquipmentButton
   m_TagString: Untagged
@@ -2233,6 +2248,19 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &5468547980417926090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4668314510690769777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6219293156e5d4e4a91171d6c6f166ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentButtonView
+  _button: {fileID: 5336514440098232206}
 --- !u!1 &4918338235759542960
 GameObject:
   m_ObjectHideFlags: 0
@@ -3158,6 +3186,7 @@ MonoBehaviour:
   _canvasType: 0
   _lifetime: 0
   _goldText: {fileID: 3777623136857249484}
+  _manaStoneText: {fileID: 4757468311734182036}
   _stageText: {fileID: 8648302682543174388}
   _blockCountText: {fileID: 758588678411959135}
   _minimapView: {fileID: 679274674988458104}
