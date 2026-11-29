@@ -45,6 +45,16 @@ public static class NumberUtility
         return number + Units[unit];
     }
 
+    public static string FormatPercent(double value)
+    {
+        if (!double.IsFinite(value)) { return "0%"; }
+
+        string sign = value < 0 ? "-" : "+";
+        double percent = FloorTo(Math.Abs(value) * 100, 1);
+
+        return sign + percent.ToString("0.#", CultureInfo.InvariantCulture) + "%";
+    }
+
     private static double FloorTo(double value, int digits)
     {
         double scale = Math.Pow(10, digits);

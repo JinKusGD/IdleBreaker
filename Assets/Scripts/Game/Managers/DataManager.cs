@@ -28,6 +28,7 @@ public sealed class DataManager
     public ChapterTable Chapters { get; } = new ChapterTable();
     public StageTable Stages { get; } = new StageTable();
     public SkillTable Skills { get; } = new SkillTable();
+    public EquipmentTable Equipments { get; } = new EquipmentTable();
 
     private DataManager() { }
 
@@ -41,6 +42,7 @@ public sealed class DataManager
             (nameof(Chapters), Chapters.LoadAsync(token)),
             (nameof(Stages), Stages.LoadAsync(token)),
             (nameof(Skills), Skills.LoadAsync(token)),
+            (nameof(Equipments), Equipments.LoadAsync(token)),
         };
 
         int loadedCount = 0;

@@ -146,6 +146,6 @@ public static class RebirthService
             SkillModel.IncreaseMaxOwnedCount((int)ability.ValuePerLevel);
         }
 
-        RebirthModifiers.ApplyToStats();
+        StatApplier.ApplyToStats();
     }
 }

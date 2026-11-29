@@ -28,5 +28,16 @@
       { "Id": "Cooldown", "Name": "신속", "Description": "공격 쿨다운 -{0}%", "ValuePerLevel": 0.03, "MaxLevel": 10, "BaseCost": 2, "CostGrowth": 1.6 },
       { "Id": "CostReduction", "Name": "숙련된 손길", "Description": "스킬 비용 -{0}%", "ValuePerLevel": 0.05, "MaxLevel": 10, "BaseCost": 2, "CostGrowth": 1.6 }
     ]
+  },
+  "Equipment": {
+    "SingleDrawCost": 10,
+    "TenDrawCost": 95,
+    "LevelValueGrowth": 0.5,
+    "LevelUpExp": [10, 20, 40, 80],
+    "Grades": [
+      { "Grade": "Normal", "Weight": 70, "Exp": 10 },
+      { "Grade": "Rare", "Weight": 25, "Exp": 30 },
+      { "Grade": "Unique", "Weight": 5, "Exp": 100 }
+    ]
   }
 }

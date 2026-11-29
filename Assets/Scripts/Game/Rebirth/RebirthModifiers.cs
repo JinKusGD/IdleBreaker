@@ -39,26 +39,6 @@ public static class RebirthModifiers
         get { return GetReductionMultiplier(RebirthAbilityIds.CostReduction); }
     }
 
-    public static void ApplyToStats()
-    {
-        ApplyAttackPower();
-        ApplyCooldown();
-    }
-
-    private static void ApplyAttackPower()
-    {
-        PlayerModel playerModel = ModelManager.Instance.PlayerModel;
-
-        playerModel.AttackPower = playerModel.BaseAttackPower * AttackPowerMultiplier;
-    }
-
-    private static void ApplyCooldown()
-    {
-        if (!DataManager.Instance.Skills.TryGetById(SkillIds.SwordAttack, out SkillData swordAttackData)) { return; }
-
-        ModelManager.Instance.SwordAttackModel.Cooldown = swordAttackData.Cooldown * CooldownMultiplier;
-    }
-
     private static double GetIncreaseMultiplier(string abilityId)
     {
         return 1 + GetValue(abilityId);

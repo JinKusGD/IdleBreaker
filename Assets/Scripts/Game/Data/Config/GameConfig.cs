@@ -8,6 +8,7 @@ public class GameConfig : IValidatable
     public BlockConfig Block { get; set; } = new BlockConfig();
     public SkillUnlockConfig SkillUnlock { get; set; } = new SkillUnlockConfig();
     public RebirthConfig Rebirth { get; set; } = new RebirthConfig();
+    public EquipmentConfig Equipment { get; set; } = new EquipmentConfig();
 
     [OnDeserialized]
     private void OnDeserialized(StreamingContext context)
@@ -17,6 +18,7 @@ public class GameConfig : IValidatable
         Block ??= new BlockConfig();
         SkillUnlock ??= new SkillUnlockConfig();
         Rebirth ??= new RebirthConfig();
+        Equipment ??= new EquipmentConfig();
     }
 
     public List<string> Validate()
@@ -28,6 +30,7 @@ public class GameConfig : IValidatable
         AddSectionErrors(errors, nameof(Block), Block.Validate());
         AddSectionErrors(errors, nameof(SkillUnlock), SkillUnlock.Validate());
         AddSectionErrors(errors, nameof(Rebirth), Rebirth.Validate());
+        AddSectionErrors(errors, nameof(Equipment), Equipment.Validate());
 
         return errors;
     }

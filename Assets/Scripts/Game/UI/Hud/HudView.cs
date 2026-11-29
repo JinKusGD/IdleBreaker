@@ -6,6 +6,7 @@ using UnityEngine;
 public class HudView : UIView
 {
     [SerializeField] private TMP_Text _goldText;
+    [SerializeField] private TMP_Text _manaStoneText;
     [SerializeField] private TMP_Text _stageText;
     [SerializeField] private TMP_Text _blockCountText;
     [SerializeField] private MinimapView _minimapView;
@@ -41,6 +42,7 @@ public class HudView : UIView
         bool hasAllReferences = true;
 
         hasAllReferences &= UnityUtility.CheckReference(_goldText, nameof(_goldText), this);
+        hasAllReferences &= UnityUtility.CheckReference(_manaStoneText, nameof(_manaStoneText), this);
         hasAllReferences &= UnityUtility.CheckReference(_stageText, nameof(_stageText), this);
         hasAllReferences &= UnityUtility.CheckReference(_blockCountText, nameof(_blockCountText), this);
         hasAllReferences &= UnityUtility.CheckReference(_minimapView, nameof(_minimapView), this);
@@ -92,6 +94,9 @@ public class HudView : UIView
             case nameof(HudViewModel.GoldText):
                 RefreshGold();
                 break;
+            case nameof(HudViewModel.ManaStoneText):
+                RefreshManaStone();
+                break;
             case nameof(HudViewModel.StageText):
                 RefreshStage();
                 break;
@@ -109,6 +114,7 @@ public class HudView : UIView
         if (_viewModel == null) { return; }
 
         RefreshGold();
+        RefreshManaStone();
         RefreshStage();
         RefreshBlockCount();
         RefreshUpgradeItems();
@@ -117,6 +123,11 @@ public class HudView : UIView
     private void RefreshGold()
     {
         _goldText.text = _viewModel.GoldText;
+    }
+
+    private void RefreshManaStone()
+    {
+        _manaStoneText.text = _viewModel.ManaStoneText;
     }
 
     private void RefreshStage()

@@ -101,7 +101,7 @@ public class GameManager : MonoBehaviour
     {
         if (!IsLoaded) { return; }
 
-        ModelManager.Instance.CurrencyModel.Load(0, 0);
+        ModelManager.Instance.CurrencyModel.ResetGold();
 
         _data.SkillLevels = GameData.CreateDefaultSkillLevels();
         _data.MaxSkillCount = 0;
@@ -117,6 +117,7 @@ public class GameManager : MonoBehaviour
         ApplyCurrencyToModel();
         ApplyStageToModel();
         ApplyRebirthToModel();
+        ApplyEquipmentToModel();
         ApplySkillToModel();
         ApplyAudioSettingsToModel();
     }
@@ -124,6 +125,11 @@ public class GameManager : MonoBehaviour
     private void ApplyAudioSettingsToModel()
     {
         ModelManager.Instance.AudioSettingsModel.Load(_data.BgmVolume, _data.SfxVolume);
+    }
+
+    private void ApplyEquipmentToModel()
+    {
+        ModelManager.Instance.EquipmentModel.Load(_data.Equipment);
     }
 
     private void ApplyRebirthToModel()
@@ -135,7 +141,7 @@ public class GameManager : MonoBehaviour
     {
         CurrencyModel currencyModel = ModelManager.Instance.CurrencyModel;
 
-        currencyModel.Load(_data.Gold, _data.EarnedGold);
+        currencyModel.Load(_data.Gold, _data.EarnedGold, _data.ManaStone);
     }
 
     private void ApplyStageToModel()
@@ -158,7 +164,7 @@ public class GameManager : MonoBehaviour
             ModelManager.Instance.SwordAttackModel.Load(swordAttackData);
         }
 
-        RebirthModifiers.ApplyToStats();
+        StatApplier.ApplyToStats();
     }
 
     private void CollectFromModels()
@@ -168,6 +174,12 @@ public class GameManager : MonoBehaviour
         CollectSkillFromModel();
         CollectRebirthFromModel();
         CollectAudioSettingsFromModel();
+        CollectEquipmentFromModel();
+    }
+
+    private void CollectEquipmentFromModel()
+    {
+        _data.Equipment = ModelManager.Instance.EquipmentModel.CreateSaveData();
     }
 
     private void CollectAudioSettingsFromModel()
@@ -189,6 +201,7 @@ public class GameManager : MonoBehaviour
 
         _data.Gold = currencyModel.Gold;
         _data.EarnedGold = currencyModel.EarnedGold;
+        _data.ManaStone = currencyModel.ManaStone;
     }
 
     private void CollectStageFromModel()

@@ -1,12 +1,12 @@
 [
-  { "Stage": 1, "StageName": "슬라임", "LayoutId": "slime", "FieldPosition": { "x": 0, "y": 30 }, "Background": "Grassland" },
-  { "Stage": 2, "StageName": "박쥐", "LayoutId": "bat", "FieldPosition": { "x": 0, "y": 90 }, "Background": "" },
-  { "Stage": 3, "StageName": "고블린", "LayoutId": "goblin", "FieldPosition": { "x": 0, "y": 150 }, "Background": "" },
-  { "Stage": 4, "StageName": "해골 병사", "LayoutId": "skeleton", "FieldPosition": { "x": 0, "y": 210 }, "Background": "" },
-  { "Stage": 5, "StageName": "유령", "LayoutId": "ghost", "FieldPosition": { "x": 0, "y": 270 }, "Background": "" },
-  { "Stage": 6, "StageName": "오크 전사", "LayoutId": "orc", "FieldPosition": { "x": 0, "y": 330 }, "Background": "" },
-  { "Stage": 7, "StageName": "골렘", "LayoutId": "golem", "FieldPosition": { "x": 0, "y": 390 }, "Background": "" },
-  { "Stage": 8, "StageName": "드래곤", "LayoutId": "dragon", "FieldPosition": { "x": 0, "y": 450 }, "Background": "" },
-  { "Stage": 9, "StageName": "흑기사", "LayoutId": "dark_knight", "FieldPosition": { "x": 0, "y": 510 }, "Background": "" },
-  { "Stage": 10, "StageName": "마왕", "LayoutId": "demon_king", "FieldPosition": { "x": 0, "y": 570 }, "Background": "" }
+  { "Stage": 1, "StageName": "슬라임", "LayoutId": "slime", "FieldPosition": { "x": 0, "y": 30 }, "Background": "Grassland", "Bgm": "Grassland", "ManaStoneChance": 0.02 },
+  { "Stage": 2, "StageName": "박쥐", "LayoutId": "bat", "FieldPosition": { "x": 0, "y": 90 }, "Background": "", "Bgm": "Cave", "ManaStoneChance": 0.025 },
+  { "Stage": 3, "StageName": "고블린", "LayoutId": "goblin", "FieldPosition": { "x": 0, "y": 150 }, "Background": "", "Bgm": "Forest", "ManaStoneChance": 0.03 },
+  { "Stage": 4, "StageName": "해골 병사", "LayoutId": "skeleton", "FieldPosition": { "x": 0, "y": 210 }, "Background": "", "Bgm": "Cemetery", "ManaStoneChance": 0.035 },
+  { "Stage": 5, "StageName": "유령", "LayoutId": "ghost", "FieldPosition": { "x": 0, "y": 270 }, "Background": "", "Bgm": "AbandonedVillage", "ManaStoneChance": 0.04 },
+  { "Stage": 6, "StageName": "오크 전사", "LayoutId": "orc", "FieldPosition": { "x": 0, "y": 330 }, "Background": "", "Bgm": "OrcCampsite", "ManaStoneChance": 0.045 },
+  { "Stage": 7, "StageName": "골렘", "LayoutId": "golem", "FieldPosition": { "x": 0, "y": 390 }, "Background": "", "Bgm": "Ruins", "ManaStoneChance": 0.05 },
+  { "Stage": 8, "StageName": "드래곤", "LayoutId": "dragon", "FieldPosition": { "x": 0, "y": 450 }, "Background": "", "Bgm": "DemonCastleEntrance", "ManaStoneChance": 0.055 },
+  { "Stage": 9, "StageName": "흑기사", "LayoutId": "dark_knight", "FieldPosition": { "x": 0, "y": 510 }, "Background": "", "Bgm": "DemonCastleHall", "ManaStoneChance": 0.06 },
+  { "Stage": 10, "StageName": "마왕", "LayoutId": "demon_king", "FieldPosition": { "x": 0, "y": 570 }, "Background": "", "Bgm": "DemonCastleDepths", "ManaStoneChance": 0.065 }
 ]

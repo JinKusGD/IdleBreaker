@@ -10,6 +10,7 @@ public class GameData
 
     public double Gold;
     public double EarnedGold;
+    public int ManaStone;
     public RebirthSaveData Rebirth;
 
     public long LastSaveUtcTicks;
@@ -19,6 +20,8 @@ public class GameData
 
     public float BgmVolume = AudioDefaults.Volume;
     public float SfxVolume = AudioDefaults.Volume;
+
+    public EquipmentSaveData Equipment;
 
     public void Normalize()
     {
@@ -38,6 +41,11 @@ public class GameData
         if (Rebirth == null)
         {
             Rebirth = new RebirthSaveData();
+        }
+
+        if (Equipment == null)
+        {
+            Equipment = new EquipmentSaveData();
         }
     }
 

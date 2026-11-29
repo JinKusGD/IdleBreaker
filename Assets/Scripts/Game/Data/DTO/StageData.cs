@@ -9,6 +9,7 @@ public class StageData : IValidatable
     public FieldPositionData FieldPosition { get; set; }
     public string Background { get; set; } = string.Empty;
     public string Bgm { get; set; } = string.Empty;
+    public double ManaStoneChance { get; set; }
 
     public List<string> Validate()
     {
@@ -30,6 +31,11 @@ public class StageData : IValidatable
         }
 
         ValidateFieldPosition(errors);
+
+        if (!double.IsFinite(ManaStoneChance) || ManaStoneChance < 0 || ManaStoneChance > 1)
+        {
+            errors.Add($"ManaStoneChance는 0~1 사이여야 합니다. ({ManaStoneChance})");
+        }
 
         return errors;
     }

@@ -6,6 +6,7 @@ public static class AddressKeys
         public const string ChapterTable = "Data/ChapterTable";
         public const string StageTable = "Data/StageTable";
         public const string SkillTable = "Data/SkillTable";
+        public const string EquipmentTable = "Data/EquipmentTable";
         public const string GameConfig = "Data/GameConfig";
     }
 

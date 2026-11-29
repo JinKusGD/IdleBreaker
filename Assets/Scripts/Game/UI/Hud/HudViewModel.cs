@@ -8,6 +8,7 @@ public class HudViewModel : INotifyPropertyChanged, IDisposable
     private static readonly PropertyChangedEventArgs StageTextChangedArgs = new PropertyChangedEventArgs(nameof(StageText));
     private static readonly PropertyChangedEventArgs BlockCountTextChangedArgs = new PropertyChangedEventArgs(nameof(BlockCountText));
     private static readonly PropertyChangedEventArgs SkillIdsChangedArgs = new PropertyChangedEventArgs(nameof(SkillIds));
+    private static readonly PropertyChangedEventArgs ManaStoneTextChangedArgs = new PropertyChangedEventArgs(nameof(ManaStoneText));
 
     private CurrencyModel _currencyModel;
     private StageModel _stageModel;
@@ -20,6 +21,11 @@ public class HudViewModel : INotifyPropertyChanged, IDisposable
     public string BlockCountText => _stageModel.AliveBlockCount.ToString();
 
     public IReadOnlyList<string> SkillIds => _skillModel.OwnedSkillIds;
+
+    public string ManaStoneText
+    {
+        get { return NumberUtility.Format(_currencyModel.ManaStone); }
+    }
 
     public HudViewModel()
     {
@@ -60,6 +66,9 @@ public class HudViewModel : INotifyPropertyChanged, IDisposable
         {
             case nameof(CurrencyModel.Gold):
                 PropertyChanged?.Invoke(this, GoldTextChangedArgs);
+                break;
+            case nameof(CurrencyModel.ManaStone):
+                PropertyChanged?.Invoke(this, ManaStoneTextChangedArgs);
                 break;
         }
     }
