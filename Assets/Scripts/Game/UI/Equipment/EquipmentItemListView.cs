@@ -12,6 +12,8 @@ public class EquipmentItemListView : MonoBehaviour
     private bool _isInitialized;
     private bool _hasAllReferences;
 
+    public int ActiveCount { get; private set; }
+
     public event Action<EquipmentItem> ItemClicked;
 
     private void Awake()
@@ -42,6 +44,8 @@ public class EquipmentItemListView : MonoBehaviour
 
         EnsureViewCount(count);
 
+        ActiveCount = 0;
+
         for (int i = 0; i < _views.Count; i++)
         {
             EquipmentItemView view = _views[i];
@@ -56,7 +60,27 @@ public class EquipmentItemListView : MonoBehaviour
 
             view.gameObject.SetActive(true);
             view.Bind(item, IsEquipped(state, item), IsSelected(state, item));
+            ActiveCount++;
         }
+    }
+
+    public EquipmentItemView GetView(int index)
+    {
+        int activeIndex = 0;
+
+        foreach (EquipmentItemView view in _views)
+        {
+            if (!view.gameObject.activeSelf) { continue; }
+
+            if (activeIndex == index)
+            {
+                return view;
+            }
+
+            activeIndex++;
+        }
+
+        return null;
     }
 
     public void RefreshStates(IEquipmentItemState state)
