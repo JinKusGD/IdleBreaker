@@ -726,6 +726,7 @@ GameObject:
   - component: {fileID: 6101552845246739937}
   - component: {fileID: 6615937601927245217}
   - component: {fileID: 512066533608529779}
+  - component: {fileID: 5236696000709741476}
   m_Layer: 5
   m_Name: RebirthButton
   m_TagString: Untagged
@@ -835,6 +836,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5236696000709741476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1323106039491787988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 512066533608529779}
 --- !u!1 &1456785644220853811
 GameObject:
   m_ObjectHideFlags: 0
@@ -2217,6 +2231,7 @@ GameObject:
   - component: {fileID: 5996854821308431558}
   - component: {fileID: 3730723769877200419}
   - component: {fileID: 4169609482676759818}
+  - component: {fileID: 5658729395648499851}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -2326,6 +2341,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5658729395648499851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3066677382181876565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 4169609482676759818}
 --- !u!1 &3136711991297374428
 GameObject:
   m_ObjectHideFlags: 0
@@ -3112,6 +3140,7 @@ GameObject:
   - component: {fileID: 251996277652020217}
   - component: {fileID: 4344243842450950256}
   - component: {fileID: 9177105223807916053}
+  - component: {fileID: 1386461527204510538}
   m_Layer: 5
   m_Name: UpgradeButton
   m_TagString: Untagged
@@ -3223,6 +3252,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1386461527204510538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3439994844442345246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 9177105223807916053}
 --- !u!1 &3479674693492438871
 GameObject:
   m_ObjectHideFlags: 0
@@ -4547,6 +4589,7 @@ GameObject:
   - component: {fileID: 2725023544250276837}
   - component: {fileID: 1759034602483195048}
   - component: {fileID: 1733739308887705696}
+  - component: {fileID: 2535308372817631692}
   m_Layer: 5
   m_Name: UpgradeButton
   m_TagString: Untagged
@@ -4658,6 +4701,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2535308372817631692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4962968505163178925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 1733739308887705696}
 --- !u!1 &5011951582336128501
 GameObject:
   m_ObjectHideFlags: 0
@@ -5096,6 +5152,7 @@ GameObject:
   - component: {fileID: 2493167273786129195}
   - component: {fileID: 1817141467915442376}
   - component: {fileID: 8889871437733734747}
+  - component: {fileID: 8428971050692633575}
   m_Layer: 5
   m_Name: UpgradeButton
   m_TagString: Untagged
@@ -5207,6 +5264,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8428971050692633575
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5594401216293975986}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 8889871437733734747}
 --- !u!1 &5698567312401143522
 GameObject:
   m_ObjectHideFlags: 0
@@ -5615,6 +5685,7 @@ GameObject:
   - component: {fileID: 5362383211427959981}
   - component: {fileID: 3686427308905882953}
   - component: {fileID: 1136004491063988409}
+  - component: {fileID: 5633693083875377060}
   m_Layer: 5
   m_Name: UpgradeButton
   m_TagString: Untagged
@@ -5726,6 +5797,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5633693083875377060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5777991024839744333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 1136004491063988409}
 --- !u!1 &5786914086034275851
 GameObject:
   m_ObjectHideFlags: 0
@@ -8209,6 +8293,7 @@ GameObject:
   - component: {fileID: 8691759444094904976}
   - component: {fileID: 6954774147435538400}
   - component: {fileID: 3801893550866751208}
+  - component: {fileID: 6456507201243517625}
   m_Layer: 5
   m_Name: UpgradeButton
   m_TagString: Untagged
@@ -8320,6 +8405,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6456507201243517625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8510348216571210075}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 3801893550866751208}
 --- !u!1 &8794737990457324719
 GameObject:
   m_ObjectHideFlags: 0

@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 4564798986124533217}
   - component: {fileID: 3875749254866178978}
   - component: {fileID: 5946477302850962749}
+  - component: {fileID: 3892282643964404465}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -258,6 +259,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3892282643964404465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1234273248920382439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 5946477302850962749}
 --- !u!1 &1430430793816734873
 GameObject:
   m_ObjectHideFlags: 0
@@ -270,6 +284,7 @@ GameObject:
   - component: {fileID: 2804428228479203821}
   - component: {fileID: 6236114255804840265}
   - component: {fileID: 8056033835889348562}
+  - component: {fileID: 5916142527062798126}
   m_Layer: 5
   m_Name: EnhanceButton
   m_TagString: Untagged
@@ -379,6 +394,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5916142527062798126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1430430793816734873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 8056033835889348562}
 --- !u!1 &1947348183469362075
 GameObject:
   m_ObjectHideFlags: 0
@@ -2153,14 +2181,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4623552649508997269, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5049184411812268043}
   m_SourcePrefab: {fileID: 100100000, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
 --- !u!114 &1617231930951970775 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1560193106926474032, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
   m_PrefabInstance: {fileID: 276800412228664551}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 4899155676395140210}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b34481a2b99dd9a40a69ce19b2d0769e, type: 3}
@@ -2171,3 +2202,32 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2792354245009183656, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
   m_PrefabInstance: {fileID: 276800412228664551}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4899155676395140210 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4623552649508997269, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
+  m_PrefabInstance: {fileID: 276800412228664551}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5049184411812268043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4899155676395140210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 4944280035998227644}
+--- !u!114 &4944280035998227644 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5137192090667114587, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
+  m_PrefabInstance: {fileID: 276800412228664551}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4899155676395140210}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button

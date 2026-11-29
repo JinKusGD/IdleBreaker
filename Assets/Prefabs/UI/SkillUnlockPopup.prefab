@@ -207,6 +207,7 @@ GameObject:
   - component: {fileID: 1314616404686661344}
   - component: {fileID: 1595367045499472768}
   - component: {fileID: 8117349376750812754}
+  - component: {fileID: 7469544313794094696}
   m_Layer: 5
   m_Name: Choice2
   m_TagString: Untagged
@@ -332,6 +333,19 @@ MonoBehaviour:
   _button: {fileID: 1595367045499472768}
   _icon: {fileID: 1693175461563202652}
   _nameText: {fileID: 7398647430852803761}
+--- !u!114 &7469544313794094696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1587145197546811057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 1595367045499472768}
 --- !u!1 &1614300231915872658
 GameObject:
   m_ObjectHideFlags: 0
@@ -982,6 +996,7 @@ GameObject:
   - component: {fileID: 2607833739565229037}
   - component: {fileID: 7217248247669205181}
   - component: {fileID: 5306982141711236593}
+  - component: {fileID: 4649221665369105601}
   m_Layer: 5
   m_Name: Choice1
   m_TagString: Untagged
@@ -1107,6 +1122,19 @@ MonoBehaviour:
   _button: {fileID: 7217248247669205181}
   _icon: {fileID: 429578931046019455}
   _nameText: {fileID: 7261059035187974626}
+--- !u!114 &4649221665369105601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4752487287973800440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 7217248247669205181}
 --- !u!1 &5190399926472060743
 GameObject:
   m_ObjectHideFlags: 0
@@ -1274,6 +1302,7 @@ GameObject:
   - component: {fileID: 3391924954910017105}
   - component: {fileID: 5059230574300250192}
   - component: {fileID: 4220335821718744924}
+  - component: {fileID: 8302482772940722088}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -1383,6 +1412,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8302482772940722088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5754151091601171673}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 4220335821718744924}
 --- !u!1 &6930496224969660958
 GameObject:
   m_ObjectHideFlags: 0

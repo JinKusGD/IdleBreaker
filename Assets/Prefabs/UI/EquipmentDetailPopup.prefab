@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 3048512331053008903}
   - component: {fileID: 6569528805822101386}
   - component: {fileID: 378761074367267247}
+  - component: {fileID: 8781121699026968859}
   m_Layer: 5
   m_Name: EnhanceButton
   m_TagString: Untagged
@@ -258,6 +259,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8781121699026968859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439538771774858595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 378761074367267247}
 --- !u!1 &1213013590732970082
 GameObject:
   m_ObjectHideFlags: 0
@@ -492,6 +506,7 @@ GameObject:
   - component: {fileID: 6424926721917408723}
   - component: {fileID: 7892312643418261870}
   - component: {fileID: 4115233681138943495}
+  - component: {fileID: 2566569802176703679}
   m_Layer: 5
   m_Name: EquipButton
   m_TagString: Untagged
@@ -601,6 +616,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2566569802176703679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2464743437823109182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 4115233681138943495}
 --- !u!1 &2937095450210836523
 GameObject:
   m_ObjectHideFlags: 0
@@ -812,6 +840,7 @@ GameObject:
   - component: {fileID: 4015808847550080840}
   - component: {fileID: 6526207515671761896}
   - component: {fileID: 1255366309726481859}
+  - component: {fileID: 5102055007892207050}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -921,6 +950,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5102055007892207050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3554476763592090331}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 1255366309726481859}
 --- !u!1 &3930537168072594360
 GameObject:
   m_ObjectHideFlags: 0
@@ -2025,14 +2067,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4623552649508997269, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8656076360713261336}
   m_SourcePrefab: {fileID: 100100000, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
 --- !u!114 &240816647768149869 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1560193106926474032, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
   m_PrefabInstance: {fileID: 1653214870229032029}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 6258682457733321928}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b34481a2b99dd9a40a69ce19b2d0769e, type: 3}
@@ -2043,3 +2088,32 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2792354245009183656, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
   m_PrefabInstance: {fileID: 1653214870229032029}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5889475585554381830 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5137192090667114587, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
+  m_PrefabInstance: {fileID: 1653214870229032029}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6258682457733321928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &6258682457733321928 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4623552649508997269, guid: 9a45751c1894c484b82a418f7e770c3b, type: 3}
+  m_PrefabInstance: {fileID: 1653214870229032029}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8656076360713261336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6258682457733321928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 5889475585554381830}

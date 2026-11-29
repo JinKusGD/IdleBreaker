@@ -574,6 +574,7 @@ GameObject:
   - component: {fileID: 6853787450829193584}
   - component: {fileID: 4021756474810289778}
   - component: {fileID: 1532893587274760833}
+  - component: {fileID: 5341777088096355096}
   m_Layer: 5
   m_Name: PointButton
   m_TagString: Untagged
@@ -683,6 +684,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5341777088096355096
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1538789153658665935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 1532893587274760833}
 --- !u!1 &1874887406475634179
 GameObject:
   m_ObjectHideFlags: 0
@@ -1049,6 +1063,7 @@ GameObject:
   - component: {fileID: 8439276909695038664}
   - component: {fileID: 4591600982116855868}
   - component: {fileID: 1611168223290262465}
+  - component: {fileID: 4952948086774834823}
   m_Layer: 5
   m_Name: CancelButton
   m_TagString: Untagged
@@ -1158,6 +1173,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4952948086774834823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5377734835440816337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 1611168223290262465}
 --- !u!1 &6405136498729682112
 GameObject:
   m_ObjectHideFlags: 0
@@ -1228,6 +1256,7 @@ GameObject:
   - component: {fileID: 3346542725216564399}
   - component: {fileID: 5138032744054769599}
   - component: {fileID: 5591098162566664502}
+  - component: {fileID: 2997383546902303629}
   m_Layer: 5
   m_Name: UnlockButton
   m_TagString: Untagged
@@ -1337,3 +1366,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2997383546902303629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9123175787839207928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 5591098162566664502}

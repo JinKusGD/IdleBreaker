@@ -512,6 +512,7 @@ GameObject:
   - component: {fileID: 7307956269799395641}
   - component: {fileID: 3224221182430242046}
   - component: {fileID: 955210064971361398}
+  - component: {fileID: 1737222640471024615}
   m_Layer: 5
   m_Name: ConfirmButton
   m_TagString: Untagged
@@ -621,6 +622,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1737222640471024615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6595943749938310314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 955210064971361398}
 --- !u!1 &9010303327885752202
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,10 +8,13 @@ public class AudioController : MonoBehaviour
 
     [SerializeField] private AudioSource _bgmSource;
     [SerializeField] private AudioSource _sfxSource;
+    [SerializeField] private AudioSource _uiSource;
+
     [SerializeField, Min(0f)] private float _bgmFadeDuration = 0.5f;
 
     [SerializeField, Range(0f, 1f)] private float _bgmBaseVolume = 0.6f;
     [SerializeField, Range(0f, 1f)] private float _sfxBaseVolume = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float _uiBaseVolume = 0.25f;
 
     private float _bgmVolume = 1f;
     private float _sfxVolume = 1f;
@@ -29,6 +32,7 @@ public class AudioController : MonoBehaviour
 
         hasAllReferences &= UnityUtility.CheckReference(_bgmSource, nameof(_bgmSource), this);
         hasAllReferences &= UnityUtility.CheckReference(_sfxSource, nameof(_sfxSource), this);
+        hasAllReferences &= UnityUtility.CheckReference(_uiSource, nameof(_uiSource), this);
 
         if (!hasAllReferences) { return false; }
 
@@ -37,6 +41,9 @@ public class AudioController : MonoBehaviour
 
         _sfxSource.playOnAwake = false;
         _sfxSource.loop = false;
+
+        _uiSource.playOnAwake = false;
+        _uiSource.loop = false;
 
         return true;
     }
@@ -83,6 +90,11 @@ public class AudioController : MonoBehaviour
         _sfxSource.PlayOneShot(clip, volumeScale);
     }
 
+    public void PlayUiSfx(AudioClip clip, float volumeScale)
+    {
+        _uiSource.PlayOneShot(clip, volumeScale);
+    }
+
     public void SetBgmVolume(float volume)
     {
         _bgmVolume = volume;
@@ -97,7 +109,7 @@ public class AudioController : MonoBehaviour
 
     private void OnValidate()
     {
-        if (!Application.isPlaying || _bgmSource == null || _sfxSource == null) { return; }
+        if (!Application.isPlaying || _bgmSource == null || _sfxSource == null || _uiSource == null) { return; }
 
         ApplyBgmVolume();
         ApplySfxVolume();
@@ -144,7 +156,10 @@ public class AudioController : MonoBehaviour
 
     private void ApplySfxVolume()
     {
-        _sfxSource.volume = _sfxBaseVolume * ToCurvedVolume(_sfxVolume);
+        float curvedVolume = ToCurvedVolume(_sfxVolume);
+
+        _sfxSource.volume = _sfxBaseVolume * curvedVolume;
+        _uiSource.volume = _uiBaseVolume * curvedVolume;
     }
 
     private static float ToCurvedVolume(float volume)

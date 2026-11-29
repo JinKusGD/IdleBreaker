@@ -92,21 +92,37 @@ public class AudioManager : MonoBehaviour
 
     public void PlaySfx(string sfxId, float volumeScale = 1f)
     {
-        if (!_isReady) { return; }
+        if (!TryGetSfxClip(sfxId, out AudioClip clip)) { return; }
+
+        _controller.PlaySfx(clip, volumeScale);
+    }
+
+    public void PlayUiSfx(string sfxId, float volumeScale = 1f)
+    {
+        if (!TryGetSfxClip(sfxId, out AudioClip clip)) { return; }
+
+        _controller.PlayUiSfx(clip, volumeScale);
+    }
+
+    private bool TryGetSfxClip(string sfxId, out AudioClip clip)
+    {
+        clip = null;
+
+        if (!_isReady) { return false; }
 
         if (string.IsNullOrEmpty(sfxId))
         {
             DebugUtility.LogWarning($"[{Tag}] 효과음 이름이 비어 있습니다.");
-            return;
+            return false;
         }
 
-        if (!_sfxClips.TryGetValue(sfxId, out AudioClip clip))
+        if (!_sfxClips.TryGetValue(sfxId, out clip))
         {
             DebugUtility.LogWarning($"[{Tag}] 효과음 '{sfxId}' 이(가) 로드되지 않았습니다.");
-            return;
+            return false;
         }
 
-        _controller.PlaySfx(clip, volumeScale);
+        return true;
     }
 
     private async UniTask LoadSfxClipsAsync(IList<IResourceLocation> locations, CancellationToken token)

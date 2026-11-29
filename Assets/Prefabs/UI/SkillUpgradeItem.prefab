@@ -162,6 +162,7 @@ GameObject:
   - component: {fileID: 8444779742002108719}
   - component: {fileID: 8719749646610416772}
   - component: {fileID: 4779976619646087213}
+  - component: {fileID: 5926735380558798962}
   m_Layer: 5
   m_Name: UpgradeButton
   m_TagString: Untagged
@@ -273,6 +274,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5926735380558798962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2338421386147181245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 4779976619646087213}
+  _sfxId: Upgade
 --- !u!1 &2933205922356934486
 GameObject:
   m_ObjectHideFlags: 0

@@ -240,6 +240,7 @@ GameObject:
   - component: {fileID: 2596134942102113026}
   - component: {fileID: 5137192090667114587}
   - component: {fileID: 1560193106926474032}
+  - component: {fileID: 7044539649366306305}
   m_Layer: 5
   m_Name: EquipmentItem
   m_TagString: Untagged
@@ -374,6 +375,19 @@ MonoBehaviour:
   _defaultSwordSprite: {fileID: 21300000, guid: c4e6f9ff59c6749d1a6971fb113eaa6c, type: 3}
   _defaultHelmetSprite: {fileID: 21300000, guid: f27b31555902c4504af2e19a580ceb89, type: 3}
   _defaultShieldSprite: {fileID: 21300000, guid: 945237306a2fd467c91c8c029e31c815, type: 3}
+--- !u!114 &7044539649366306305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4623552649508997269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 5137192090667114587}
 --- !u!1 &6863493763091009213
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4594021743364069320}
   - component: {fileID: 7606844692990607217}
   - component: {fileID: 4413890681366169287}
+  - component: {fileID: 7282797218434998264}
   m_Layer: 5
   m_Name: SingleDrawButton
   m_TagString: Untagged
@@ -123,6 +124,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7282797218434998264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82992964913534362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 4413890681366169287}
 --- !u!1 &843705768782487720
 GameObject:
   m_ObjectHideFlags: 0
@@ -409,6 +423,7 @@ GameObject:
   - component: {fileID: 1546698039845696581}
   - component: {fileID: 8243907164688287636}
   - component: {fileID: 4796942392089494587}
+  - component: {fileID: 1394086452930167221}
   m_Layer: 5
   m_Name: ShieldTab
   m_TagString: Untagged
@@ -518,6 +533,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1394086452930167221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1191437699409246343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 4796942392089494587}
 --- !u!1 &1571107157239471081
 GameObject:
   m_ObjectHideFlags: 0
@@ -656,6 +684,7 @@ GameObject:
   - component: {fileID: 1302687165321872827}
   - component: {fileID: 3413695916336510388}
   - component: {fileID: 4813921540002380957}
+  - component: {fileID: 389796713910060939}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -765,6 +794,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &389796713910060939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1822072968628774078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 4813921540002380957}
 --- !u!1 &2120053629862655977
 GameObject:
   m_ObjectHideFlags: 0
@@ -777,6 +819,7 @@ GameObject:
   - component: {fileID: 823965425509907531}
   - component: {fileID: 2096883266126843759}
   - component: {fileID: 8497343695323730179}
+  - component: {fileID: 4071503424501267827}
   m_Layer: 5
   m_Name: AllTab
   m_TagString: Untagged
@@ -886,6 +929,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4071503424501267827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120053629862655977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 8497343695323730179}
 --- !u!1 &2189239227148805621
 GameObject:
   m_ObjectHideFlags: 0
@@ -1309,6 +1365,7 @@ GameObject:
   - component: {fileID: 5795447942633101383}
   - component: {fileID: 90793144259704800}
   - component: {fileID: 863305913006361919}
+  - component: {fileID: 3303799330948088859}
   m_Layer: 5
   m_Name: TenDrawButton
   m_TagString: Untagged
@@ -1420,6 +1477,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3303799330948088859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2443044458069584386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 863305913006361919}
 --- !u!1 &2444419583340344868
 GameObject:
   m_ObjectHideFlags: 0
@@ -1508,6 +1578,7 @@ GameObject:
   - component: {fileID: 2812903196832561543}
   - component: {fileID: 2108301953296610033}
   - component: {fileID: 2404991282958755006}
+  - component: {fileID: 3797789113293240593}
   m_Layer: 5
   m_Name: SwordTab
   m_TagString: Untagged
@@ -1617,6 +1688,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3797789113293240593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2630125164026999377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 2404991282958755006}
 --- !u!1 &2801431138903785704
 GameObject:
   m_ObjectHideFlags: 0
@@ -2380,6 +2464,7 @@ GameObject:
   - component: {fileID: 7139535303629356662}
   - component: {fileID: 527632483906470200}
   - component: {fileID: 1273949899994277218}
+  - component: {fileID: 727696236019399498}
   m_Layer: 5
   m_Name: HelmetTab
   m_TagString: Untagged
@@ -2489,6 +2574,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &727696236019399498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5655650620801183458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e403c9bf44b254d84d4f5fc7801909, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
+  _button: {fileID: 1273949899994277218}
 --- !u!1 &6060935474750210999
 GameObject:
   m_ObjectHideFlags: 0
