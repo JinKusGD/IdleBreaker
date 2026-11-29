@@ -12,6 +12,7 @@ public static class EquipmentDisplay
 
     private const string LevelFormat = "Lv. {0}";
     private const string MaxLevelSuffix = " (MAX)";
+    private const string ExpFormat = "경험치 {0} / {1}";
 
     private static readonly Color NormalColor = new Color32(200, 208, 220, 255);
     private static readonly Color RareColor = new Color32(79, 163, 255, 255);
@@ -81,5 +82,10 @@ public static class EquipmentDisplay
     public static string GetShortLevelText(int level)
     {
         return string.Format(LevelFormat, level);
+    }
+
+    public static string GetExpText(int exp, int requiredExp)
+    {
+        return string.Format(ExpFormat, exp, requiredExp);
     }
 }
