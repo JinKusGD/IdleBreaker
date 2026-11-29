@@ -140,6 +140,15 @@ public abstract class Skill : MonoBehaviour
 
     protected abstract void Execute(Block target);
 
+    protected static void PlaySfx(string sfxId)
+    {
+        AudioManager audioManager = AudioManager.Instance;
+
+        if (audioManager == null) { return; }
+
+        audioManager.PlaySfx(sfxId);
+    }
+
     protected static void DamageBlock(Block target, double damage)
     {
         if (target == null || !target.IsAlive || damage <= 0) { return; }

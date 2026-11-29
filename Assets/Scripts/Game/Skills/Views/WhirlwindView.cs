@@ -47,6 +47,8 @@ public class WhirlwindView : Skill
 
     protected override void Execute(Block target)
     {
+        PlaySfx(SfxIds.Whirlwind);
+
         float range = Range;
         Vector2 origin = transform.position;
         float startAngle = GetStartAngle(origin, target);

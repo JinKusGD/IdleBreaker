@@ -53,6 +53,8 @@ public class ShieldBashView : Skill
 
     protected override void Execute(Block target)
     {
+        PlaySfx(SfxIds.ShieldBash);
+
         Vector2 origin = transform.position;
         Vector2 center = target.transform.position;
         float radius = ViewModel.Radius;
@@ -83,6 +85,7 @@ public class ShieldBashView : Skill
             if (!isArrived) { return; }
 
             DamageBlock(target, damage);
+            PlaySfx(SfxIds.Shockwave);
             ShockwaveAsync(center, radius, hits, splashDamage, token).Forget();
 
             await FadeOutAsync(shield, _shieldFadeDuration, token);

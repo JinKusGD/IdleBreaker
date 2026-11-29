@@ -48,6 +48,8 @@ public class ThrowingShieldView : Skill
 
     protected override void Execute(Block target)
     {
+        PlaySfx(SfxIds.ThrowingShield);
+
         if (_throwCts == null)
         {
             _throwCts = new CancellationTokenSource();

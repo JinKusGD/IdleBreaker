@@ -38,6 +38,7 @@ public class SwordAttackView : Skill
     {
         if (!CanWaitForAttackHit)
         {
+            PlaySfx(SfxIds.SwordAttack);
             DamageBlock(target, Damage);
             return;
         }
@@ -48,6 +49,11 @@ public class SwordAttackView : Skill
 
     private void OnAttackHit()
     {
+        if (_pendingTarget != null)
+        {
+            PlaySfx(SfxIds.SwordAttack);
+        }
+
         DamageBlock(_pendingTarget, Damage);
         _pendingTarget = null;
     }

@@ -47,6 +47,8 @@ public class ArrowRainView : Skill
 
     protected override void Execute(Block target)
     {
+        PlaySfx(SfxIds.ArrowRain);
+
         List<Block> candidates = ListPool<Block>.Get();
         candidates.AddRange(FindAliveInRadius(transform.position, Range));
 
