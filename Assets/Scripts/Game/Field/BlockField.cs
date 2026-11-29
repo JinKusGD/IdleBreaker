@@ -26,6 +26,8 @@ public class BlockField : MonoBehaviour
 
     public event Action AllBlocksBroken;
     public event Action BlocksChanged;
+    public event Action<Vector2, double> GoldEarned;
+    public event Action<Vector2, int> ManaStoneEarned;
 
     private void Awake()
     {
@@ -140,8 +142,21 @@ public class BlockField : MonoBehaviour
 
     private void OnCellBroken(Block cell)
     {
-        ModelManager.Instance.CurrencyModel.EarnGold(cell.Gold * StatApplier.GoldMultiplier);
-        EquipmentService.RollManaStone();
+        double gold = cell.Gold * StatApplier.GoldMultiplier;
+
+        ModelManager.Instance.CurrencyModel.EarnGold(gold);
+        int manaStone = EquipmentService.RollManaStone();
+        Vector2 position = cell.transform.position;
+
+        if (gold > 0)
+        {
+            GoldEarned?.Invoke(position, gold);
+        }
+
+        if (manaStone > 0)
+        {
+            ManaStoneEarned?.Invoke(position, manaStone);
+        }
     }
 
     private void OnSplitRequested(Block cell, int splitBlockKey)

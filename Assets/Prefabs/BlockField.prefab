@@ -41,6 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7275648761089808153}
   - component: {fileID: 1478001665673480753}
+  - component: {fileID: 8637196615494170260}
   m_Layer: 0
   m_Name: BlockField
   m_TagString: Untagged
@@ -78,3 +79,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapBuilder
   _blockPrefab: {fileID: 6388658097636976386, guid: 326239148a15a4c4793c453e64cefc12, type: 3}
   _cellRoot: {fileID: 1315323122833451571}
+--- !u!114 &8637196615494170260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4230214561926549614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74525210028551c4cb10c15e947e028c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoldTextView
+  _blockField: {fileID: 1478001665673480753}
+  _font: {fileID: 11400000, guid: b874ee2640d807f438ab997f69f8d36a, type: 2}
+  _goldColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  _manaStoneColor: {r: 0.35, g: 0.75, b: 1, a: 1}
+  _outlineColor: {r: 0.08, g: 0.06, b: 0.1, a: 1}
+  _outlineWidth: 0.15
+  _faceDilate: 0.2
+  _fontSize: 12
+  _manaStoneOffset: 0.5
+  _riseDistance: 0.6
+  _duration: 0.6
+  _fadeStartRatio: 0.5
+  _sortingOrder: 30
+  _maxActiveCount: 30

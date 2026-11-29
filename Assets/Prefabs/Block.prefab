@@ -105,7 +105,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee90706df9d277243a623015770807f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Block
-  _spriteRenderer: {fileID: 7786611962285434513}
 --- !u!114 &7340558366757106933
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -118,11 +117,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 161167f0d74cbb44ea85bccafab0d93b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockHitEffect
-  squashImpulse: 4
-  stiffness: 300
-  damping: 14
-  maxSquash: 0.3
-  shakeStrength: 0.06
-  shakeDuration: 0.12
-  flashColor: {r: 1, g: 1, b: 1, a: 1}
-  flashDuration: 0.08
+  _squashImpulse: 4
+  _stiffness: 300
+  _damping: 14
+  _maxSquash: 0.3
+  _shakeStrength: 0.06
+  _shakeDuration: 0.12

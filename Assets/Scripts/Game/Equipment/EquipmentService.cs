@@ -5,6 +5,7 @@ using Random = UnityEngine.Random;
 public static class EquipmentService
 {
     private const string Tag = "EquipmentService";
+    private const int ManaStoneDropAmount = 1;
 
     public const int SingleDrawCount = 1;
     public const int TenDrawCount = 10;
@@ -194,18 +195,18 @@ public static class EquipmentService
         return true;
     }
 
-    public static void RollManaStone()
+    public static int RollManaStone()
     {
         StageData stageData;
 
-        if (!DataManager.Instance.Stages.TryGet(ModelManager.Instance.StageModel.Stage, out stageData)) { return; }
+        if (!DataManager.Instance.Stages.TryGet(ModelManager.Instance.StageModel.Stage, out stageData)) { return 0; }
 
         double chance = stageData.ManaStoneChance * EquipmentModifiers.ManaStoneChanceMultiplier;
 
-        if (Random.value < chance)
-        {
-            Currency.AddManaStone(1);
-        }
+        if (Random.value >= chance) { return 0; }
+
+        Currency.AddManaStone(ManaStoneDropAmount);
+        return ManaStoneDropAmount;
     }
 
     private static bool AreMaterialsValid(EquipmentItem target, List<EquipmentItem> materials)
