@@ -254,13 +254,6 @@ public class BlockField : MonoBehaviour
 
         string layoutId = stageInfo.LayoutId;
 
-#if UNITY_EDITOR
-        if (DebugStageOverride.IsSingleBlockEnabled)
-        {
-            layoutId = DebugStageOverride.SingleBlockLayoutId;
-        }
-#endif
-
         return DataManager.Instance.BlockLayouts.GetById(layoutId);
     }
 
