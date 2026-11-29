@@ -30,8 +30,13 @@ public static class StatApplier
 
     private static void ApplyCooldown()
     {
-        if (!DataManager.Instance.Skills.TryGetById(SkillIds.SwordAttack, out SkillData swordAttackData)) { return; }
+        float multiplier = CooldownMultiplier;
 
-        ModelManager.Instance.SwordAttackModel.Cooldown = swordAttackData.Cooldown * CooldownMultiplier;
+        foreach (SkillStatsModel stats in ModelManager.Instance.AllSkillStats)
+        {
+            if (!DataManager.Instance.Skills.TryGetById(stats.SkillId, out SkillData data)) { continue; }
+
+            stats.Cooldown = data.Cooldown * multiplier;
+        }
     }
 }

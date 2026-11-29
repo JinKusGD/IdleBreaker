@@ -1,6 +1,6 @@
 using System.ComponentModel;
 
-public class SwordAttackModel : ObservableModel, ISkillStatsModel
+public class SkillStatsModel : ObservableModel, ISkillStatsModel
 {
     private static readonly PropertyChangedEventArgs TargetModeChangedArgs = new PropertyChangedEventArgs(nameof(TargetMode));
     private static readonly PropertyChangedEventArgs CooldownChangedArgs = new PropertyChangedEventArgs(nameof(Cooldown));
@@ -11,6 +11,8 @@ public class SwordAttackModel : ObservableModel, ISkillStatsModel
     private float _cooldown = 1f;
     private float _range = 1f;
     private double _attackPowerMultiplier = 1;
+
+    public string SkillId { get; }
 
     public SkillTargetMode TargetMode
     {
@@ -34,6 +36,11 @@ public class SwordAttackModel : ObservableModel, ISkillStatsModel
     {
         get { return _attackPowerMultiplier; }
         set { SetProperty(ref _attackPowerMultiplier, value, AttackPowerMultiplierChangedArgs); }
+    }
+
+    public SkillStatsModel(string skillId)
+    {
+        SkillId = skillId;
     }
 
     public void Load(SkillData data)

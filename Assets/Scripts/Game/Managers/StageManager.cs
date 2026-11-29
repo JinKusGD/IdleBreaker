@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -80,6 +81,11 @@ public class StageManager : MonoBehaviour
     public void Damage(Block target, double damage)
     {
         _blockField.Damage(target, damage);
+    }
+
+    public void FindInRadius(Vector2 center, float radius, List<Block> results)
+    {
+        _blockField.FindInRadius(center, radius, results);
     }
 
     public bool TryGetCellColor(int column, int row, out Color color)

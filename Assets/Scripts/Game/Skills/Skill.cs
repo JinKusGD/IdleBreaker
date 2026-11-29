@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum SkillTargetMode
@@ -11,17 +12,58 @@ public abstract class Skill : MonoBehaviour
 {
     private const string Tag = "Skill";
 
+    private static readonly List<Block> BlockBuffer = new List<Block>();
+
     private float _cooldownRemaining;
 
-    protected abstract string DisplayName { get; }
-    protected abstract SkillTargetMode TargetMode { get; }
-    protected abstract float Cooldown { get; }
-    protected abstract float Range { get; }
+    protected SkillViewModel ViewModel { get; private set; }
 
-    public float CooldownRemaining => Mathf.Max(0f, _cooldownRemaining);
-    public float CooldownRatio => Cooldown > 0f ? Mathf.Clamp01(_cooldownRemaining / Cooldown) : 0f;
-    public bool IsReady => _cooldownRemaining <= 0f;
-    public virtual double DamagePerSecond => 0;
+    protected abstract string SkillId { get; }
+
+    protected string DisplayName
+    {
+        get { return ViewModel != null ? ViewModel.DisplayName : SkillId; }
+    }
+
+    protected SkillTargetMode TargetMode
+    {
+        get { return ViewModel != null ? ViewModel.TargetMode : SkillTargetMode.PlayerTarget; }
+    }
+
+    protected float Cooldown
+    {
+        get { return ViewModel != null ? ViewModel.Cooldown : 0f; }
+    }
+
+    protected float Range
+    {
+        get { return ViewModel != null ? ViewModel.Range : 0f; }
+    }
+
+    protected double Damage
+    {
+        get { return ViewModel != null ? ViewModel.Damage : 0; }
+    }
+
+    public float CooldownRemaining
+    {
+        get { return Mathf.Max(0f, _cooldownRemaining); }
+    }
+
+    public float CooldownRatio
+    {
+        get { return Cooldown > 0f ? Mathf.Clamp01(_cooldownRemaining / Cooldown) : 0f; }
+    }
+
+    public bool IsReady
+    {
+        get { return _cooldownRemaining <= 0f; }
+    }
+
+    public virtual double DamagePerSecond
+    {
+        get { return Cooldown > 0f ? Damage / Cooldown : 0; }
+    }
 
     public event Action<Skill, Block> Used;
 
@@ -29,6 +71,13 @@ public abstract class Skill : MonoBehaviour
 
     protected virtual void Awake()
     {
+        ViewModel = new SkillViewModel(SkillId);
+
+        if (!ViewModel.IsValid)
+        {
+            DebugUtility.LogError($"[{Tag}] '{SkillId}': 스킬 데이터나 수치 모델이 없습니다.", this);
+        }
+
         Player = GetComponentInParent<PlayerView>();
 
         if (Player == null)
@@ -53,24 +102,75 @@ public abstract class Skill : MonoBehaviour
         }
     }
 
+    protected virtual void OnDestroy()
+    {
+        if (ViewModel == null) { return; }
+
+        ViewModel.Dispose();
+        ViewModel = null;
+    }
+
     public void Tick(float deltaTime)
     {
-        if (!IsReady)
+        if (_cooldownRemaining > 0f)
         {
             _cooldownRemaining -= deltaTime;
+
+            if (_cooldownRemaining > 0f) { return; }
+        }
+
+        if (ViewModel == null || !ViewModel.IsValid)
+        {
+            _cooldownRemaining = 0f;
             return;
         }
 
         Block target = FindTarget();
 
-        if (target == null) { return; }
+        if (target == null)
+        {
+            _cooldownRemaining = 0f;
+            return;
+        }
 
         Execute(target);
-        _cooldownRemaining = Cooldown;
+        _cooldownRemaining += Cooldown;
         Used?.Invoke(this, target);
     }
 
     protected abstract void Execute(Block target);
+
+    protected static void DamageBlock(Block target, double damage)
+    {
+        if (target == null || !target.IsAlive || damage <= 0) { return; }
+
+        StageManager stageManager = StageManager.Instance;
+
+        if (stageManager == null) { return; }
+
+        stageManager.Damage(target, damage);
+    }
+
+    protected static List<Block> FindAliveInRadius(Vector2 center, float radius)
+    {
+        BlockBuffer.Clear();
+
+        StageManager stageManager = StageManager.Instance;
+
+        if (stageManager == null) { return BlockBuffer; }
+
+        stageManager.FindInRadius(center, radius, BlockBuffer);
+
+        for (int i = BlockBuffer.Count - 1; i >= 0; i--)
+        {
+            if (BlockBuffer[i] == null || !BlockBuffer[i].IsAlive)
+            {
+                BlockBuffer.RemoveAt(i);
+            }
+        }
+
+        return BlockBuffer;
+    }
 
     private Block FindTarget()
     {

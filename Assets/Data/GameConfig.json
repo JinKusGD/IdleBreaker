@@ -22,7 +22,7 @@
     "MinChapter": 1,
     "MinStage": 2,
     "Abilities": [
-      { "Id": "SkillSlot", "Name": "넓어진 그릇", "Description": "스킬 슬롯 +{0}", "ValuePerLevel": 1, "MaxLevel": 4, "BaseCost": 3, "CostGrowth": 2, "IsPercent": false },
+      { "Id": "SkillSlot", "Name": "넓어진 그릇", "Description": "스킬 슬롯 +{0}", "ValuePerLevel": 1, "MaxLevel": 3, "BaseCost": 3, "CostGrowth": 2, "IsPercent": false },
       { "Id": "AttackPower", "Name": "기사의 힘", "Description": "공격력 +{0}%", "ValuePerLevel": 0.1, "MaxLevel": 0, "BaseCost": 1, "CostGrowth": 1.5 },
       { "Id": "GoldGain", "Name": "황금의 손", "Description": "골드 획득량 +{0}%", "ValuePerLevel": 0.1, "MaxLevel": 0, "BaseCost": 1, "CostGrowth": 1.5 },
       { "Id": "Cooldown", "Name": "신속", "Description": "공격 쿨다운 -{0}%", "ValuePerLevel": 0.03, "MaxLevel": 10, "BaseCost": 2, "CostGrowth": 1.6 },

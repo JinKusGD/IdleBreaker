@@ -159,10 +159,7 @@ public class GameManager : MonoBehaviour
 
         skillModel.Load(_data.SkillLevels, maxSkillCount);
 
-        if (DataManager.Instance.Skills.TryGetById(SkillIds.SwordAttack, out SkillData swordAttackData))
-        {
-            ModelManager.Instance.SwordAttackModel.Load(swordAttackData);
-        }
+        ModelManager.Instance.LoadSkillStats(DataManager.Instance.Skills.All);
 
         StatApplier.ApplyToStats();
     }

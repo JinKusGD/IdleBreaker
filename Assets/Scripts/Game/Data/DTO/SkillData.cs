@@ -15,6 +15,10 @@ public class SkillData : IValidatable
     public float Cooldown { get; set; } = 1f;
     public float Range { get; set; } = 1f;
     public double AttackPowerMultiplier { get; set; } = 1;
+    public float Radius { get; set; }
+    public int HitCount { get; set; } = 1;
+    public double SubDamageRatio { get; set; } = 1;
+    public double Chance { get; set; } = 1;
 
     public int MaxLevel { get; set; } = 1;
     public SkillCostData Cost { get; set; } = new SkillCostData();
@@ -83,6 +87,48 @@ public class SkillData : IValidatable
         return Mastery.GetRequiredCount(level);
     }
 
+    public int GetHitCount(int level)
+    {
+        int hitCount = HitCount;
+
+        foreach (SkillMilestoneData milestone in Milestones)
+        {
+            if (milestone.Level > level) { break; }
+
+            hitCount += milestone.HitCountBonus;
+        }
+
+        return hitCount;
+    }
+
+    public double GetChance(int level)
+    {
+        double chance = Chance;
+
+        foreach (SkillMilestoneData milestone in Milestones)
+        {
+            if (milestone.Level > level) { break; }
+
+            chance += milestone.ChanceBonus;
+        }
+
+        return Math.Min(1, chance);
+    }
+
+    public float GetRangeBonus(int level)
+    {
+        float bonus = 0f;
+
+        foreach (SkillMilestoneData milestone in Milestones)
+        {
+            if (milestone.Level > level) { break; }
+
+            bonus += milestone.RangeBonus;
+        }
+
+        return bonus;
+    }
+
     public double GetDamageMultiplier(int level)
     {
         double multiplier = Damage.Evaluate(level);
@@ -117,6 +163,26 @@ public class SkillData : IValidatable
         if (!double.IsFinite(AttackPowerMultiplier) || AttackPowerMultiplier <= 0)
         {
             errors.Add($"AttackPowerMultiplier는 0보다 큰 유한한 숫자여야 합니다. ({AttackPowerMultiplier})");
+        }
+
+        if (!float.IsFinite(Radius) || Radius < 0f)
+        {
+            errors.Add($"Radius는 0 이상인 유한한 숫자여야 합니다. ({Radius})");
+        }
+
+        if (HitCount < 1)
+        {
+            errors.Add($"HitCount는 1 이상이어야 합니다. ({HitCount})");
+        }
+
+        if (!double.IsFinite(SubDamageRatio) || SubDamageRatio < 0)
+        {
+            errors.Add($"SubDamageRatio는 0 이상인 유한한 숫자여야 합니다. ({SubDamageRatio})");
+        }
+
+        if (!double.IsFinite(Chance) || Chance < 0 || Chance > 1)
+        {
+            errors.Add($"Chance는 0 ~ 1 사이여야 합니다. ({Chance})");
         }
     }
 

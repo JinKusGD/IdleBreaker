@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public sealed class ModelManager
@@ -21,10 +23,16 @@ public sealed class ModelManager
     public CurrencyModel CurrencyModel { get; } = new CurrencyModel();
     public StageModel StageModel { get; } = new StageModel();
     public SkillModel SkillModel { get; } = new SkillModel();
-    public SwordAttackModel SwordAttackModel { get; } = new SwordAttackModel();
     public RebirthModel RebirthModel { get; } = new RebirthModel();
     public AudioSettingsModel AudioSettingsModel { get; } = new AudioSettingsModel();
     public EquipmentModel EquipmentModel { get; } = new EquipmentModel();
+
+    private readonly Dictionary<string, SkillStatsModel> _skillStatsById = new Dictionary<string, SkillStatsModel>(StringComparer.OrdinalIgnoreCase);
+
+    public IEnumerable<SkillStatsModel> AllSkillStats
+    {
+        get { return _skillStatsById.Values; }
+    }
 
     private ModelManager() { }
 
@@ -32,12 +40,35 @@ public sealed class ModelManager
     {
         stats = null;
 
-        if (string.Equals(skillId, SkillIds.SwordAttack, System.StringComparison.OrdinalIgnoreCase))
-        {
-            stats = SwordAttackModel;
-        }
+        if (!TryGetSkillStatsModel(skillId, out SkillStatsModel model)) { return false; }
 
-        return stats != null;
+        stats = model;
+        return true;
+    }
+
+    public bool TryGetSkillStatsModel(string skillId, out SkillStatsModel stats)
+    {
+        stats = null;
+
+        if (string.IsNullOrEmpty(skillId)) { return false; }
+
+        return _skillStatsById.TryGetValue(skillId, out stats);
+    }
+
+    public void LoadSkillStats(IEnumerable<SkillData> skills)
+    {
+        foreach (SkillData data in skills)
+        {
+            if (data == null || string.IsNullOrEmpty(data.Id)) { continue; }
+
+            if (!_skillStatsById.TryGetValue(data.Id, out SkillStatsModel stats))
+            {
+                stats = new SkillStatsModel(data.Id);
+                _skillStatsById.Add(data.Id, stats);
+            }
+
+            stats.Load(data);
+        }
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
