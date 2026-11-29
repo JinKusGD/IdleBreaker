@@ -5,7 +5,7 @@ AssetOrigin:
   productId: 133259
   packageName: '2D Simple Character : Swordman'
   packageVersion: 1.0
-  assetPath: Assets/Low_Swordman/1.Sprite/Shield.png
+  assetPath: Assets/Textures/Player/Shield.png
   uploadId: 279531
 TextureImporter:
   internalIDToNameTable: []
