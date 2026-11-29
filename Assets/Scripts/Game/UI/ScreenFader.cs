@@ -12,6 +12,16 @@ public class ScreenFader : UIView
 
     private CanvasGroup _canvasGroup;
 
+    public float FadeInSeconds
+    {
+        get { return _fadeInSeconds; }
+    }
+
+    public float FadeOutSeconds
+    {
+        get { return _fadeOutSeconds; }
+    }
+
     public UniTask FadeInAsync(CancellationToken token)
     {
         Show();
