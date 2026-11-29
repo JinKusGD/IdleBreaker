@@ -12,6 +12,12 @@ public static class AddressKeys
     public static class Labels
     {
         public const string BlockLayout = "BlockLayout";
+        public const string Sfx = "Sfx";
+    }
+
+    public static class Audio
+    {
+        public const string BgmPrefix = "Audio/Bgm/";
     }
 
     public static class Sprites

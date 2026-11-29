@@ -118,6 +118,12 @@ public class GameManager : MonoBehaviour
         ApplyStageToModel();
         ApplyRebirthToModel();
         ApplySkillToModel();
+        ApplyAudioSettingsToModel();
+    }
+
+    private void ApplyAudioSettingsToModel()
+    {
+        ModelManager.Instance.AudioSettingsModel.Load(_data.BgmVolume, _data.SfxVolume);
     }
 
     private void ApplyRebirthToModel()
@@ -161,6 +167,15 @@ public class GameManager : MonoBehaviour
         CollectStageFromModel();
         CollectSkillFromModel();
         CollectRebirthFromModel();
+        CollectAudioSettingsFromModel();
+    }
+
+    private void CollectAudioSettingsFromModel()
+    {
+        AudioSettingsModel audioSettingsModel = ModelManager.Instance.AudioSettingsModel;
+
+        _data.BgmVolume = audioSettingsModel.BgmVolume;
+        _data.SfxVolume = audioSettingsModel.SfxVolume;
     }
 
     private void CollectRebirthFromModel()

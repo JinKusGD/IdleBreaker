@@ -49,6 +49,19 @@ public class StageTable
         return _dataByStage.TryGetValue(stage, out data);
     }
 
+    public string FindBgm(int stage)
+    {
+        for (int current = stage; current >= 1; current--)
+        {
+            if (TryGet(current, out StageData data) && !string.IsNullOrEmpty(data.Bgm))
+            {
+                return data.Bgm;
+            }
+        }
+
+        return string.Empty;
+    }
+
     private void TryRegister(StageData data)
     {
         if (!_dataByStage.TryAdd(data.Stage, data))

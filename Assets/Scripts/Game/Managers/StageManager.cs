@@ -6,6 +6,7 @@ using UnityEngine;
 public class StageManager : MonoBehaviour
 {
     private const string Tag = "StageManager";
+    private const int RebirthStartStage = 1;
 
     [SerializeField] private BlockField _blockField;
     [SerializeField] private InfiniteBackground _background;
@@ -18,6 +19,18 @@ public class StageManager : MonoBehaviour
 
     private bool _isRebirthing;
     private int _rebirthVersion;
+
+    private readonly struct StageTransition
+    {
+        public ScreenFader Fader { get; }
+        public UniTask<bool> BgmPrepareTask { get; }
+
+        public StageTransition(ScreenFader fader, UniTask<bool> bgmPrepareTask)
+        {
+            Fader = fader;
+            BgmPrepareTask = bgmPrepareTask;
+        }
+    }
 
     private void Awake()
     {
@@ -86,35 +99,23 @@ public class StageManager : MonoBehaviour
         _isRebirthing = true;
 
         CancellationToken token = this.GetCancellationTokenOnDestroy();
-        UIManager uiManager = UIManager.Instance;
-        ScreenFader fader = null;
 
-        if (uiManager != null)
-        {
-            fader = await uiManager.ShowAsync<ScreenFader>();
-        }
-
-        if (fader != null)
-        {
-            await fader.FadeInAsync(token);
-        }
+        StageTransition transition = await BeginTransitionAsync(RebirthStartStage, token);
 
         bool isRebirthed = RebirthService.TryRebirth(unlockAbility);
 
         if (isRebirthed)
         {
             _rebirthVersion++;
-        }
-
-        if (isRebirthed)
-        {
             await _background.ApplyStageAsync(ModelManager.Instance.StageModel.Stage, token);
         }
-
-        if (fader != null)
+        else
         {
-            await fader.FadeOutAsync(token);
+            await transition.BgmPrepareTask;
+            transition = new StageTransition(transition.Fader, PrepareStageBgmAsync(ModelManager.Instance.StageModel.Stage, 0f));
         }
+
+        await EndTransitionAsync(transition, token);
 
         _isRebirthing = false;
         return isRebirthed;
@@ -133,20 +134,12 @@ public class StageManager : MonoBehaviour
 
     private async UniTaskVoid StartStageAsync(CancellationToken token)
     {
-        UIManager uiManager = UIManager.Instance;
-        ScreenFader fader = uiManager != null ? await uiManager.ShowAsync<ScreenFader>() : null;
+        int stage = ModelManager.Instance.StageModel.Stage;
 
-        if (fader != null)
-        {
-            fader.SetBlack();
-        }
+        StageTransition transition = await BeginTransitionFromBlackAsync(stage);
 
-        await _background.ApplyStageAsync(ModelManager.Instance.StageModel.Stage, token);
-
-        if (fader != null)
-        {
-            await fader.FadeOutAsync(token);
-        }
+        await _background.ApplyStageAsync(stage, token);
+        await EndTransitionAsync(transition, token);
     }
 
     private async UniTaskVoid GoToNextStageAsync(CancellationToken token)
@@ -165,17 +158,12 @@ public class StageManager : MonoBehaviour
         int clearedChapter = stageModel.Chapter;
         (int chapter, int stage) = GetNextStage(clearedChapter, stageModel.Stage);
 
-        UIManager uiManager = UIManager.Instance;
-        ScreenFader fader = uiManager != null ? await uiManager.ShowAsync<ScreenFader>() : null;
-
-        if (fader != null)
-        {
-            await fader.FadeInAsync(token);
-        }
+        StageTransition transition = await BeginTransitionAsync(stage, token);
 
         gameManager.ChangeStage(chapter, stage);
         await _background.ApplyStageAsync(stage, token);
 
+        UIManager uiManager = UIManager.Instance;
         ChapterClearPopup popup = null;
 
         if (chapter != clearedChapter && uiManager != null)
@@ -188,16 +176,109 @@ public class StageManager : MonoBehaviour
             }
         }
 
-        if (fader != null)
-        {
-            await fader.FadeOutAsync(token);
-        }
+        await EndTransitionAsync(transition, token);
 
         if (popup == null) { return; }
 
         await popup.WaitForCloseAsync(token);
 
         uiManager.Hide<ChapterClearPopup>();
+    }
+
+    private static async UniTask<StageTransition> BeginTransitionAsync(int bgmStage, CancellationToken token)
+    {
+        ScreenFader fader = await ShowFaderAsync();
+        UniTask<bool> bgmPrepareTask = PrepareStageBgmAsync(bgmStage, GetDarkenSeconds(fader));
+
+        if (fader != null)
+        {
+            await fader.FadeInAsync(token);
+        }
+
+        return new StageTransition(fader, bgmPrepareTask);
+    }
+
+    private static async UniTask<StageTransition> BeginTransitionFromBlackAsync(int bgmStage)
+    {
+        ScreenFader fader = await ShowFaderAsync();
+
+        if (fader != null)
+        {
+            fader.SetBlack();
+        }
+
+        return new StageTransition(fader, PrepareStageBgmAsync(bgmStage, 0f));
+    }
+
+    private static async UniTask EndTransitionAsync(StageTransition transition, CancellationToken token)
+    {
+        bool isBgmPrepared = await transition.BgmPrepareTask;
+
+        FadeInStageBgm(isBgmPrepared, transition.Fader);
+
+        if (transition.Fader != null)
+        {
+            await transition.Fader.FadeOutAsync(token);
+        }
+    }
+
+    private static async UniTask<ScreenFader> ShowFaderAsync()
+    {
+        UIManager uiManager = UIManager.Instance;
+
+        if (uiManager == null) { return null; }
+
+        return await uiManager.ShowAsync<ScreenFader>();
+    }
+
+    private static UniTask<bool> PrepareStageBgmAsync(int stage, float fadeOutSeconds)
+    {
+        AudioManager audioManager = AudioManager.Instance;
+
+        if (audioManager == null)
+        {
+            return UniTask.FromResult(false);
+        }
+
+        return audioManager.PrepareBgmAsync(DataManager.Instance.Stages.FindBgm(stage), fadeOutSeconds);
+    }
+
+    private static void FadeInStageBgm(bool isBgmPrepared, ScreenFader fader)
+    {
+        AudioManager audioManager = AudioManager.Instance;
+
+        if (audioManager == null || !isBgmPrepared) { return; }
+
+        audioManager.FadeInBgmAsync(GetBrightenSeconds(fader)).Forget();
+    }
+
+    private static float GetDarkenSeconds(ScreenFader fader)
+    {
+        if (fader != null)
+        {
+            return fader.FadeInSeconds;
+        }
+
+        return GetDefaultBgmFadeSeconds();
+    }
+
+    private static float GetBrightenSeconds(ScreenFader fader)
+    {
+        if (fader != null)
+        {
+            return fader.FadeOutSeconds;
+        }
+
+        return GetDefaultBgmFadeSeconds();
+    }
+
+    private static float GetDefaultBgmFadeSeconds()
+    {
+        AudioManager audioManager = AudioManager.Instance;
+
+        if (audioManager == null) { return 0f; }
+
+        return audioManager.BgmFadeSeconds;
     }
 
     private static (int Chapter, int Stage) GetNextStage(int chapter, int stage)

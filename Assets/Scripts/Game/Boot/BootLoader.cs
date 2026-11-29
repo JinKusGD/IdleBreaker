@@ -11,6 +11,8 @@ public class BootLoader : MonoBehaviour, IProgress<float>
     private const float DataWeight = 0.4f;
     private const float SaveWeight = 0.1f;
     private const float UIWeight = 0.1f;
+
+    private const float AudioWeight = 0.05f;
     private const float SceneWeight = 0.4f;
 
     [SerializeField]private LoadingView _loadingView;
@@ -31,7 +33,7 @@ public class BootLoader : MonoBehaviour, IProgress<float>
             return;
         }
 
-        _totalWeight = DataWeight + SaveWeight + UIWeight + SceneWeight;
+        _totalWeight = DataWeight + SaveWeight + UIWeight + AudioWeight + SceneWeight;
         _completedWeight = 0f;
 
         _loadingView.ResetProgress();
@@ -45,7 +47,23 @@ public class BootLoader : MonoBehaviour, IProgress<float>
         await PreloadUIAsync();
         CompleteStage(UIWeight);
 
+        await PreloadAudioAsync(token);
+        CompleteStage(AudioWeight);
+
         await LoadGameSceneAsync(token);
+    }
+
+    private async UniTask PreloadAudioAsync(CancellationToken token)
+    {
+        AudioManager audioManager = AudioManager.Instance;
+
+        if (audioManager == null)
+        {
+            DebugUtility.LogError($"[{Tag}] AudioManager가 없어 효과음을 미리 로드하지 않습니다.", this);
+            return;
+        }
+
+        await audioManager.PreloadSfxAsync(token);
     }
 
     private async UniTask LoadGameSceneAsync(CancellationToken token)

@@ -8,6 +8,7 @@ public class StageData : IValidatable
     public string LayoutId { get; set; } = string.Empty;
     public FieldPositionData FieldPosition { get; set; }
     public string Background { get; set; } = string.Empty;
+    public string Bgm { get; set; } = string.Empty;
 
     public List<string> Validate()
     {

@@ -23,6 +23,7 @@ public sealed class ModelManager
     public SkillModel SkillModel { get; } = new SkillModel();
     public SwordAttackModel SwordAttackModel { get; } = new SwordAttackModel();
     public RebirthModel RebirthModel { get; } = new RebirthModel();
+    public AudioSettingsModel AudioSettingsModel { get; } = new AudioSettingsModel();
 
     private ModelManager() { }
 

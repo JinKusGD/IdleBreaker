@@ -17,6 +17,9 @@ public class GameData
     public int MaxSkillCount;
     public List<SkillSaveData> SkillLevels;
 
+    public float BgmVolume = AudioDefaults.Volume;
+    public float SfxVolume = AudioDefaults.Volume;
+
     public void Normalize()
     {
         Chapter = Math.Max(1, Chapter);
