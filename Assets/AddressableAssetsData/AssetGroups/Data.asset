@@ -38,6 +38,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 57437f2c1a930834f85a9e1f2447fabc
+    m_Address: Data/EquipmentTable
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ebb48951b138494cb45ab82d79e5aca
+    m_Address: Data/SkillTable
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 78d274f11e1c1154a9c67c2dfda717a7
     m_Address: Data/ChapterTable
     m_ReadOnly: 0
@@ -83,6 +93,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels:
     - BlockLayout
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e57fbc2526143284bb657714ae92e580
+    m_Address: Data/GameConfig
+    m_ReadOnly: 0
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ef72ce2177c37324792ab2284f0678f9
     m_Address: Blocks/Layouts/golem

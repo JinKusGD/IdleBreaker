@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b19574f025c0cc44faf767f8f5fb7585, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArrowRainView
-  _arrowSprite: {fileID: 21300000, guid: 4826caa8d34f11547879ea07daf5467d, type: 3}
+  _arrowSprite: {fileID: 5285464902316569351, guid: 73b535b85a99ceb40bd212db88cd30d5, type: 3}
   _arrowScale: 0.35
   _spriteAngleOffset: 0
   _sortingOrder: 10

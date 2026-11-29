@@ -103,6 +103,7 @@ MonoBehaviour:
     m_LabelNames:
     - default
     - BlockLayout
+    - Sfx
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 53e2d10041ec2ef479d1bcb575a0a8b8, type: 2}
