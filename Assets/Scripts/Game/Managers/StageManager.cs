@@ -155,34 +155,33 @@ public class StageManager : MonoBehaviour
         if (_isRebirthing || rebirthVersion != _rebirthVersion) { return; }
 
         StageModel stageModel = ModelManager.Instance.StageModel;
-        int clearedChapter = stageModel.Chapter;
-        (int chapter, int stage) = GetNextStage(clearedChapter, stageModel.Stage);
+        (int chapter, int stage) = GetNextStage(stageModel.Chapter, stageModel.Stage);
+
+        if (chapter != stageModel.Chapter)
+        {
+            await ShowChapterClearPopupAsync(token);
+
+            if (_isRebirthing || rebirthVersion != _rebirthVersion) { return; }
+        }
 
         StageTransition transition = await BeginTransitionAsync(stage, token);
 
         gameManager.ChangeStage(chapter, stage);
         await _background.ApplyStageAsync(stage, token);
-
-        UIManager uiManager = UIManager.Instance;
-        ChapterClearPopup popup = null;
-
-        if (chapter != clearedChapter && uiManager != null)
-        {
-            popup = await uiManager.ShowAsync<ChapterClearPopup>();
-
-            if (popup != null)
-            {
-                popup.Setup(clearedChapter, chapter, DataManager.Instance.Chapters.LastChapter);
-            }
-        }
-
         await EndTransitionAsync(transition, token);
+    }
+
+    private static async UniTask ShowChapterClearPopupAsync(CancellationToken token)
+    {
+        UIManager uiManager = UIManager.Instance;
+
+        if (uiManager == null) { return; }
+
+        ChapterClearPopupView popup = await uiManager.ShowAsync<ChapterClearPopupView>();
 
         if (popup == null) { return; }
 
         await popup.WaitForCloseAsync(token);
-
-        uiManager.Hide<ChapterClearPopup>();
     }
 
     private static async UniTask<StageTransition> BeginTransitionAsync(int bgmStage, CancellationToken token)

@@ -67,7 +67,6 @@ public class SkillUnlockButtonViewModel : INotifyPropertyChanged, IDisposable
         PropertyChanged = null;
     }
 
-    // [환생]
     private void OnRebirthAbilityLevelChanged(string abilityId)
     {
         if (abilityId != RebirthAbilityIds.CostReduction) { return; }
