@@ -1,0 +1,126 @@
+[
+  {
+    "Id": "SwordAttack", "Name": "검 공격", "Prefab": "SwordAttack", "Icon": "SwordAttack",
+    "TargetMode": "PlayerTarget", "Cooldown": 1.0, "Range": 1.2, "AttackPowerMultiplier": 1.0,
+    "MaxLevel": 100,
+    "Cost": { "Base": 10, "Growth": 1.12 },
+    "Damage": { "Base": 1.0, "PerLevel": 0.1 },
+    "Mastery": { "BaseCount": 100, "Growth": 1.05 },
+    "Milestones": [
+      { "Level": 10, "DamageMultiplier": 2 },
+      { "Level": 20, "DamageMultiplier": 2 },
+      { "Level": 30, "DamageMultiplier": 2 },
+      { "Level": 40, "DamageMultiplier": 2 },
+      { "Level": 50, "DamageMultiplier": 2 },
+      { "Level": 60, "DamageMultiplier": 2 },
+      { "Level": 70, "DamageMultiplier": 2 },
+      { "Level": 80, "DamageMultiplier": 2 },
+      { "Level": 90, "DamageMultiplier": 2 },
+      { "Level": 100, "DamageMultiplier": 2 }
+    ]
+  },
+  {
+    "Id": "LanceThrow", "Name": "창 투척", "Prefab": "LanceThrow", "Icon": "LanceThrow",
+    "TargetMode": "Nearest", "Cooldown": 2.0, "Range": 8.0, "AttackPowerMultiplier": 1.8,
+    "Radius": 0.5, "HitCount": 3,
+    "MaxLevel": 100,
+    "Cost": { "Base": 50, "Growth": 1.12 },
+    "Damage": { "Base": 1.0, "PerLevel": 0.1 },
+    "Mastery": { "BaseCount": 60, "Growth": 1.05 },
+    "Milestones": [
+      { "Level": 10, "DamageMultiplier": 2 },
+      { "Level": 20, "DamageMultiplier": 2 },
+      { "Level": 30, "DamageMultiplier": 2 },
+      { "Level": 40, "DamageMultiplier": 2, "HitCountBonus": 1, "RangeBonus": 1 },
+      { "Level": 50, "DamageMultiplier": 2 },
+      { "Level": 60, "DamageMultiplier": 2 },
+      { "Level": 70, "DamageMultiplier": 2, "HitCountBonus": 1, "RangeBonus": 1 },
+      { "Level": 80, "DamageMultiplier": 2 },
+      { "Level": 90, "DamageMultiplier": 2 },
+      { "Level": 100, "DamageMultiplier": 2, "HitCountBonus": 1 }
+    ]
+  },
+  {
+    "Id": "Whirlwind", "Name": "회오리 베기", "Prefab": "Whirlwind", "Icon": "Whirlwind",
+    "TargetMode": "Nearest", "Cooldown": 3.0, "Range": 2.0, "AttackPowerMultiplier": 0.75,
+    "MaxLevel": 100,
+    "Cost": { "Base": 80, "Growth": 1.12 },
+    "Damage": { "Base": 1.0, "PerLevel": 0.1 },
+    "Mastery": { "BaseCount": 60, "Growth": 1.05 },
+    "Milestones": [
+      { "Level": 10, "DamageMultiplier": 2 },
+      { "Level": 20, "DamageMultiplier": 2 },
+      { "Level": 30, "DamageMultiplier": 2 },
+      { "Level": 40, "DamageMultiplier": 2 },
+      { "Level": 50, "DamageMultiplier": 2 },
+      { "Level": 60, "DamageMultiplier": 2 },
+      { "Level": 70, "DamageMultiplier": 2 },
+      { "Level": 80, "DamageMultiplier": 2 },
+      { "Level": 90, "DamageMultiplier": 2 },
+      { "Level": 100, "DamageMultiplier": 2 }
+    ]
+  },
+  {
+    "Id": "ShieldBash", "Name": "방패 강타", "Prefab": "ShieldBash", "Icon": "ShieldBash",
+    "TargetMode": "Nearest", "Cooldown": 2.5, "Range": 1.5, "AttackPowerMultiplier": 1.5,
+    "Radius": 1.5, "SubDamageRatio": 0.6,
+    "MaxLevel": 100,
+    "Cost": { "Base": 120, "Growth": 1.12 },
+    "Damage": { "Base": 1.0, "PerLevel": 0.1 },
+    "Mastery": { "BaseCount": 60, "Growth": 1.05 },
+    "Milestones": [
+      { "Level": 10, "DamageMultiplier": 2 },
+      { "Level": 20, "DamageMultiplier": 2 },
+      { "Level": 30, "DamageMultiplier": 2 },
+      { "Level": 40, "DamageMultiplier": 2 },
+      { "Level": 50, "DamageMultiplier": 2 },
+      { "Level": 60, "DamageMultiplier": 2 },
+      { "Level": 70, "DamageMultiplier": 2 },
+      { "Level": 80, "DamageMultiplier": 2 },
+      { "Level": 90, "DamageMultiplier": 2 },
+      { "Level": 100, "DamageMultiplier": 2 }
+    ]
+  },
+  {
+    "Id": "ThrowingShield", "Name": "방패 투척", "Prefab": "ThrowingShield", "Icon": "ThrowingShield",
+    "TargetMode": "Nearest", "Cooldown": 3.0, "Range": 4.0, "AttackPowerMultiplier": 1.2,
+    "Radius": 2.5, "HitCount": 4, "SubDamageRatio": 0.7, "Chance": 0.4,
+    "MaxLevel": 100,
+    "Cost": { "Base": 200, "Growth": 1.12 },
+    "Damage": { "Base": 1.0, "PerLevel": 0.1 },
+    "Mastery": { "BaseCount": 60, "Growth": 1.05 },
+    "Milestones": [
+      { "Level": 10, "DamageMultiplier": 2, "ChanceBonus": 0.05 },
+      { "Level": 20, "DamageMultiplier": 2, "ChanceBonus": 0.05 },
+      { "Level": 30, "DamageMultiplier": 2, "ChanceBonus": 0.05 },
+      { "Level": 40, "DamageMultiplier": 2, "ChanceBonus": 0.05 },
+      { "Level": 50, "DamageMultiplier": 2, "ChanceBonus": 0.05 },
+      { "Level": 60, "DamageMultiplier": 2, "ChanceBonus": 0.05 },
+      { "Level": 70, "DamageMultiplier": 2, "ChanceBonus": 0.05 },
+      { "Level": 80, "DamageMultiplier": 2, "ChanceBonus": 0.05 },
+      { "Level": 90, "DamageMultiplier": 2, "ChanceBonus": 0.05 },
+      { "Level": 100, "DamageMultiplier": 2, "ChanceBonus": 0.05 }
+    ]
+  },
+  {
+    "Id": "ArrowRain", "Name": "화살비", "Prefab": "ArrowRain", "Icon": "ArrowRain",
+    "TargetMode": "Nearest", "Cooldown": 4.0, "Range": 50.0, "AttackPowerMultiplier": 0.8,
+    "HitCount": 3,
+    "MaxLevel": 100,
+    "Cost": { "Base": 300, "Growth": 1.12 },
+    "Damage": { "Base": 1.0, "PerLevel": 0.1 },
+    "Mastery": { "BaseCount": 60, "Growth": 1.05 },
+    "Milestones": [
+      { "Level": 10, "DamageMultiplier": 2, "HitCountBonus": 1 },
+      { "Level": 20, "DamageMultiplier": 2, "HitCountBonus": 1 },
+      { "Level": 30, "DamageMultiplier": 2, "HitCountBonus": 1 },
+      { "Level": 40, "DamageMultiplier": 2, "HitCountBonus": 1 },
+      { "Level": 50, "DamageMultiplier": 2 },
+      { "Level": 60, "DamageMultiplier": 2, "HitCountBonus": 1 },
+      { "Level": 70, "DamageMultiplier": 2 },
+      { "Level": 80, "DamageMultiplier": 2, "HitCountBonus": 1 },
+      { "Level": 90, "DamageMultiplier": 2 },
+      { "Level": 100, "DamageMultiplier": 2, "HitCountBonus": 1 }
+    ]
+  }
+]

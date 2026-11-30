@@ -1,0 +1,401 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Default Local Group
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Default Local Group
+  m_GUID: b98fa2bc0d20f3e438b3d4413f71f206
+  m_SerializeEntries:
+  - m_GUID: 02d595eeb96276642b39f188cd792005
+    m_Address: Audio/Bgm/DemonCastleEntrance
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0465e4d303fae1d42b2c954f44c5dd79
+    m_Address: UI/OfflineRewardPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 066cc7941702be2409b4c86b8dac4ea9
+    m_Address: Sprite/Equipment/SwordNormal
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0964b98e4349d7d428d72a06e81ed5f0
+    m_Address: UI/StatInfoPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 097997d53af481141b5288ca6a1390f3
+    m_Address: Sprite/Block/Block_Armor
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0af4b26cb6f70c9499bdb8ae9c7b8b35
+    m_Address: Sprite/Block/Block_Split
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0b88d7137483490459c54648144d9c82
+    m_Address: Sprite/Block/Block_Link
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c407665f9653b64c8e37ac78f347fea
+    m_Address: Tile/Background/DemonCastleEntrance
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c6abbd91ecbd0049b04120be1e9ad10
+    m_Address: Audio/Sfx/ShieldBash
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sfx
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1903ad2542bbdbb4ba68f2937999fd9e
+    m_Address: Sprite/Block/Block_Basic
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1a57e0afe56c9c047a810edcc5a23376
+    m_Address: UI/ChapterClearPopupView
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ed874532e7cc7e4ca15f09a2433d5d9
+    m_Address: Sprite/Equipment/SwordUnique
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20b9b8234f9076c45a5874eeab60fe25
+    m_Address: Prefab/Skill/ShieldBash
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 20c1cb3fece007a409113d33b06ed711
+    m_Address: Sprite/Skill/Whirlwind
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 26b447c58d911954db4a1adc324232ee
+    m_Address: Audio/Bgm/DemonCastleHall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 29e77776118f9dd4598edcdda30dd3eb
+    m_Address: Sprite/Equipment/HelmetRare
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3250d54ae52de104e9d5f57a676d2456
+    m_Address: Prefab/Skill/ArrowRain
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 363a5d3c228119d4c8ddd9fe41bb2b8c
+    m_Address: Audio/Sfx/ArrowRain
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sfx
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 39cb3559050c6e74190088e23ca2e643
+    m_Address: Audio/Bgm/OrcCampsite
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 47f883d35ac6d30419b657841a8c2956
+    m_Address: Prefab/Skill/Whirlwind
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c2bc0c672ac91647a56586f5e37c2fd
+    m_Address: Audio/Sfx/Whirlwind
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sfx
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 58ce45ab6b4e4624ca4414086bcbd574
+    m_Address: Tile/Background/Cemetery
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60047c40fe626e542b9b80105bc9fd75
+    m_Address: Audio/Bgm/Cave
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64c0814144262f7439b48c062035d7e5
+    m_Address: Sprite/Block/Block_Guardian
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 657a8fb7644be2845bde9457856ed71a
+    m_Address: Audio/Sfx/SwordAttack
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sfx
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 686689829f181f849862dc7c6e244c4a
+    m_Address: UI/EquipmentEnhancePopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6cdd80dc555730346bd55b60e182ee97
+    m_Address: Sprite/Block/Block_Shield
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6edc39e3a5553974085f1bc423cfafc7
+    m_Address: Tile/Background/Ruins
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6fa57da6f3b77de498cd7cea4fd1ce36
+    m_Address: Sprite/Equipment/SwordRare
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 73a2ddb4c5214bc4ea0f5e3c7470ba2d
+    m_Address: Tile/Background/Forest
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c059dc8baae1dd47aecfba8e78f55d9
+    m_Address: Sprite/Skill/SwordAttack
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7e238fd8179a111478428b354c3464bf
+    m_Address: Sprite/Block/Block_Gold
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7fba554878a461b49b7da93b2e64dbe0
+    m_Address: UI/GachaResultPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81c68021680641a47bc1b0bb592cbea2
+    m_Address: Sprite/Block/Block_DamageCap
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8270f00ad2f582244ad3f005bb77c70b
+    m_Address: Audio/Sfx/Button
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sfx
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 848bb06fc945f97499f02d1ecb938da6
+    m_Address: Audio/Bgm/Ruins
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b4ce61571d76c346be1dccf43275052
+    m_Address: UI/SystemMessagePopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8c9ff74ffcb98b140840392e1164d34d
+    m_Address: Audio/Bgm/Cemetery
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8eb2ff5d15ad57044863329a435b3394
+    m_Address: Sprite/Equipment/HelmetNormal
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 927794348a6411f4faf9451f92ba5e4f
+    m_Address: Sprite/Equipment/HelmetUnique
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9278990b341d5134c8692011518b8d3f
+    m_Address: UI/SettingsPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94623f4e3fdc051428a538de3b568804
+    m_Address: UI/EquipmentDetailPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 96942b522dad0e04f87ba5d8cc5b4559
+    m_Address: Sprite/Skill/LanceThrow
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 978f5381c17fb96499b31a3d96272332
+    m_Address: Sprite/Equipment/ShieldUnique
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 98a8f990061d3dd4398bfb357c3c417f
+    m_Address: Sprite/Block/Block_Regen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9b7ad13cba4316143ae7b91cfef15efc
+    m_Address: Tile/Background/OrcCampsite
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9cd8c6211f1ef314c98115f06b144bda
+    m_Address: Tile/Background/Grassland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9e55a3dec0298d44ab6bde3b136d36fd
+    m_Address: UI/InventoryPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a12fbabc934314d4da18e9aeab6bd2fb
+    m_Address: Prefab/Skill/LanceThrow
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a5a8388246cf0e64d858c35c6dd21de3
+    m_Address: Sprite/Equipment/ShieldRare
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: aa6e8b8f35cd7f74f8d76ee1c709522b
+    m_Address: Sprite/Skill/ThrowingShield
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b20c100379c69b342bf698d97152b933
+    m_Address: UI/MissionRewardPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b4fe84de55038b84c913fc8606bffa1e
+    m_Address: Audio/Sfx/Upgade
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sfx
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b57b88c5c42ec9d4d83c3285f3187eaa
+    m_Address: UI/RebirthPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b807794cee5a43944b5703133906c48a
+    m_Address: Tile/Background/AbandonedVillage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9733f094d3177643a1fe6b883a57d29
+    m_Address: Tile/Background/DemonCastleHall
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bea02363c8930574485f8953481c614a
+    m_Address: Audio/Bgm/Grassland
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c2441c5beba1d574195055297bceb5cc
+    m_Address: Audio/Bgm/Forest
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c650ac187e57de84d8d2b01d7c4de403
+    m_Address: UI/UIRoot
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c6ba0ad618dcc29408347ac6e127ad6d
+    m_Address: Audio/Sfx/ThrowingShield
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sfx
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ccfe210ea1eab7f4ab8a3ec1d1238410
+    m_Address: Sprite/Equipment/ShieldNormal
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d268f17eae89a8044a8fc7b9bdfe23bb
+    m_Address: Audio/Sfx/Shockwave
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Sfx
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d42ac188eb80ac146b3a2bffde690b2c
+    m_Address: Tile/Background/DemonCastleDepths
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d4b8f0226f5f63d4d939d4f118f250c6
+    m_Address: Sprite/Skill/ArrowRain
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7bae203783068046af884f317c3e4ff
+    m_Address: Audio/Bgm/DemonCastleDepths
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ddceecab8785ba14b9ba7a52a7c40540
+    m_Address: UI/ScreenFader
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e30c7c0d324769c489ebcace3c44d467
+    m_Address: Prefab/Skill/ThrowingShield
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb2e97dba6cf42e4fbdb858582cd887f
+    m_Address: UI/RebirthConfirmPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ef21a7df72f983048b99482dd6965f20
+    m_Address: UI/SkillUnlockPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f21854d33dca1e04b9f517af0af5d8b9
+    m_Address: Sprite/Skill/ShieldBash
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f31460213310044498c8b3b29de4f3ff
+    m_Address: UI/HudView
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f63e808577bdb1648ab4a4fca63b4f45
+    m_Address: Prefab/Skill/SwordAttack
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: feab6e3c8e7f93f42926cf68de99b0ea
+    m_Address: Tile/Background/Cave
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ff708e200f4f87e4fad18ce4b5d7b16b
+    m_Address: Audio/Bgm/AbandonedVillage
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 6ee65e303769f06499c261502c4c7746, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: a61dff9b558e1c949822a9cd45abd579, type: 2}
+    - {fileID: 11400000, guid: 3da9f01682c2e444d9df66ba084c56cf, type: 2}

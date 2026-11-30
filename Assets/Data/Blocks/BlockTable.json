@@ -1,0 +1,19 @@
+[
+  { "Id": "Block_Basic", "Key": 1, "MaxHp": 10, "Gold": 1, "SpriteName": "Block_Basic", "ColorHex": "#8C8580" },
+  { "Id": "Block_Shield", "Key": 2, "MaxHp": 16, "Gold": 2, "SpriteName": "Block_Shield", "ColorHex": "#CC7A47",
+    "Traits": [ { "Type": "Shield", "Params": { "Hits": 1, "GoldBonus": 20 } } ] },
+  { "Id": "Block_Gold", "Key": 3, "MaxHp": 26, "Gold": 3, "SpriteName": "Block_Gold", "ColorHex": "#F2CC40",
+    "Traits": [ { "Type": "Treasure", "Params": { "GoldBonus": 100 } } ] },
+  { "Id": "Block_Regen", "Key": 4, "MaxHp": 41, "Gold": 5, "SpriteName": "Block_Regen", "ColorHex": "#73CCF2",
+    "Traits": [ { "Type": "Regen", "Params": { "Interval": 3, "Rate": 0.05, "GoldBonus": 20 } } ] },
+  { "Id": "Block_Split", "Key": 5, "MaxHp": 66, "Gold": 8, "SpriteName": "Block_Split", "ColorHex": "#B373E6",
+    "Traits": [ { "Type": "Split", "BlockId": "Block_Basic" } ] },
+  { "Id": "Block_Link", "Key": 6, "MaxHp": 105, "Gold": 13, "SpriteName": "Block_Link", "ColorHex": "#66D973",
+    "Traits": [ { "Type": "Link", "Params": { "GoldBonus": 20 } } ] },
+  { "Id": "Block_Guardian", "Key": 7, "MaxHp": 168, "Gold": 21, "SpriteName": "Block_Guardian", "ColorHex": "#F2738C",
+    "Traits": [ { "Type": "Guardian", "Params": { "Percent": 30, "GoldBonus": 50 } } ] },
+  { "Id": "Block_Armor", "Key": 8, "MaxHp": 268, "Gold": 34, "SpriteName": "Block_Armor", "ColorHex": "#4D66D9",
+    "Traits": [ { "Type": "Armor", "Params": { "Percent": 40, "GoldBonus": 30 } } ] },
+  { "Id": "Block_DamageCap", "Key": 9, "MaxHp": 429, "Gold": 55, "SpriteName": "Block_DamageCap", "ColorHex": "#262626",
+    "Traits": [ { "Type": "DamageCap", "Params": { "Percent": 5, "GoldBonus": 50 } } ] }
+]

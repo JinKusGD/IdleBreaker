@@ -1,0 +1,46 @@
+{
+  "Offline": {
+    "MaxSeconds": 43200,
+    "MinSeconds": 60,
+    "ReferenceClearSeconds": 600,
+    "Efficiency": 0.5
+  },
+  "Stage": {
+    "OverflowHpMultiplier": 8,
+    "OverflowGoldMultiplier": 6,
+    "NextStageDelay": 1
+  },
+  "Block": {
+    "MinDamageTakenMultiplier": 0.1
+  },
+  "SkillUnlock": {
+    "InitialMaxCount": 3,
+    "ChoiceCount": 2,
+    "Costs": [100, 600, 5000, 50000, 400000, 3000000],
+    "CostGrowthAfterList": 6
+  },
+  "Rebirth": {
+    "PointGoldUnit": 1000,
+    "PointExponent": 0.5,
+    "MinChapter": 1,
+    "MinStage": 2,
+    "Abilities": [
+      { "Id": "SkillSlot", "Name": "넓어진 그릇", "Description": "스킬 슬롯 +{0}", "ValuePerLevel": 1, "MaxLevel": 3, "BaseCost": 3, "CostGrowth": 2, "IsPercent": false },
+      { "Id": "AttackPower", "Name": "기사의 힘", "Description": "공격력 +{0}%", "ValuePerLevel": 0.1, "MaxLevel": 0, "BaseCost": 1, "CostGrowth": 1.5 },
+      { "Id": "GoldGain", "Name": "황금의 손", "Description": "골드 획득량 +{0}%", "ValuePerLevel": 0.1, "MaxLevel": 0, "BaseCost": 1, "CostGrowth": 1.5 },
+      { "Id": "Cooldown", "Name": "신속", "Description": "공격 쿨다운 -{0}%", "ValuePerLevel": 0.03, "MaxLevel": 10, "BaseCost": 2, "CostGrowth": 1.6 },
+      { "Id": "CostReduction", "Name": "숙련된 손길", "Description": "스킬 비용 -{0}%", "ValuePerLevel": 0.05, "MaxLevel": 10, "BaseCost": 2, "CostGrowth": 1.6 }
+    ]
+  },
+  "Equipment": {
+    "SingleDrawCost": 10,
+    "TenDrawCost": 95,
+    "LevelValueGrowth": 0.5,
+    "LevelUpExp": [10, 20, 40, 80],
+    "Grades": [
+      { "Grade": "Normal", "Weight": 70, "Exp": 10 },
+      { "Grade": "Rare", "Weight": 25, "Exp": 30 },
+      { "Grade": "Unique", "Weight": 5, "Exp": 100 }
+    ]
+  }
+}
