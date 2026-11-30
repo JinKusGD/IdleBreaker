@@ -33,6 +33,11 @@ public class GameSceneInitializer : MonoBehaviour
         if (hudView == null) { return; }
 
         hudView.SetPlayer(player);
+
+        if (OfflineRewardCalculator.HasReward())
+        {
+            await uiManager.ShowAsync<OfflineRewardPopup>();
+        }
     }
 
     private PlayerView SpawnPlayer()

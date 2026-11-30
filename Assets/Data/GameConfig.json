@@ -1,6 +1,9 @@
 {
   "Offline": {
-    "MaxSeconds": 3600
+    "MaxSeconds": 43200,
+    "MinSeconds": 60,
+    "ReferenceClearSeconds": 600,
+    "Efficiency": 0.5
   },
   "Stage": {
     "OverflowHpMultiplier": 8,

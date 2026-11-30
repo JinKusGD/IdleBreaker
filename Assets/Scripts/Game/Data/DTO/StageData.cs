@@ -10,6 +10,7 @@ public class StageData : IValidatable
     public string Background { get; set; } = string.Empty;
     public string Bgm { get; set; } = string.Empty;
     public double ManaStoneChance { get; set; }
+    public double OfflineGold { get; set; }
 
     public List<string> Validate()
     {
@@ -35,6 +36,11 @@ public class StageData : IValidatable
         if (!double.IsFinite(ManaStoneChance) || ManaStoneChance < 0 || ManaStoneChance > 1)
         {
             errors.Add($"ManaStoneChance는 0~1 사이여야 합니다. ({ManaStoneChance})");
+        }
+
+        if (!double.IsFinite(OfflineGold) || OfflineGold < 0)
+        {
+            errors.Add($"OfflineGold는 0 이상이어야 합니다. ({OfflineGold})");
         }
 
         return errors;

@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0465e4d303fae1d42b2c954f44c5dd79
+    m_Address: UI/OfflineRewardPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 066cc7941702be2409b4c86b8dac4ea9
     m_Address: Sprite/Equipment/SwordNormal
     m_ReadOnly: 0
@@ -195,6 +200,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b4ce61571d76c346be1dccf43275052
+    m_Address: UI/SystemMessagePopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8c9ff74ffcb98b140840392e1164d34d
     m_Address: Audio/Bgm/Cemetery
     m_ReadOnly: 0
@@ -262,6 +272,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: aa6e8b8f35cd7f74f8d76ee1c709522b
     m_Address: Sprite/Skill/ThrowingShield
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b20c100379c69b342bf698d97152b933
+    m_Address: UI/MissionRewardPopup
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

@@ -69,6 +69,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public double ConsumeOfflineSeconds()
+    {
+        double offlineSeconds = OfflineSeconds;
+
+        OfflineSeconds = 0;
+        return offlineSeconds;
+    }
+
     public void Save()
     {
         if (!IsLoaded) { return; }

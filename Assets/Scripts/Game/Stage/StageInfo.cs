@@ -9,6 +9,7 @@ public class StageInfo
     public Vector2 FieldPosition { get; }
     public double HpMultiplier { get; }
     public double GoldMultiplier { get; }
+    public double OfflineGold { get; }
 
     public IReadOnlyList<ChapterTraitData> ChapterTraits { get; }
 
@@ -21,6 +22,7 @@ public class StageInfo
         StageConfig config = DataManager.Instance.Config.Stage;
         HpMultiplier = chapterData.HpMultiplier * Math.Pow(config.OverflowHpMultiplier, overflowChapters);
         GoldMultiplier = chapterData.GoldMultiplier * Math.Pow(config.OverflowGoldMultiplier, overflowChapters);
+        OfflineGold = stageData.OfflineGold * GoldMultiplier;
         ChapterTraits = chapterData.Traits;
     }
 

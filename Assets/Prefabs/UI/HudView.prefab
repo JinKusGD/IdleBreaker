@@ -117,6 +117,7 @@ GameObject:
   - component: {fileID: 2621487093405575263}
   - component: {fileID: 7271638623225490435}
   - component: {fileID: 8224655978102081774}
+  - component: {fileID: 6046937809288434857}
   m_Layer: 5
   m_Name: MissionButton
   m_TagString: Untagged
@@ -240,6 +241,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
   _button: {fileID: 7271638623225490435}
   _sfxId: Button
+--- !u!114 &6046937809288434857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 807398038131085454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eca77b294efdd5e40b062b04f9b5c25d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MissionButtonView
+  _button: {fileID: 7271638623225490435}
 --- !u!1 &962534948516771405
 GameObject:
   m_ObjectHideFlags: 0
@@ -2048,6 +2062,7 @@ GameObject:
   - component: {fileID: 1412868385328546387}
   - component: {fileID: 5007185731495248281}
   - component: {fileID: 7889167299090598302}
+  - component: {fileID: 1761485102078494306}
   m_Layer: 5
   m_Name: ShopButton
   m_TagString: Untagged
@@ -2191,6 +2206,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
   _button: {fileID: 1412868385328546387}
   _sfxId: Button
+--- !u!114 &1761485102078494306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5541476275815003029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62697cd11a9cd4748b484d0fb766a109, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopButtonView
+  _button: {fileID: 1412868385328546387}
 --- !u!1 &5607340508840482836
 GameObject:
   m_ObjectHideFlags: 0
@@ -2905,6 +2933,7 @@ GameObject:
   - component: {fileID: 7609692729940345046}
   - component: {fileID: 6619407941456633360}
   - component: {fileID: 4708013059622775266}
+  - component: {fileID: 1272153563243738925}
   m_Layer: 5
   m_Name: BoostButton
   m_TagString: Untagged
@@ -3048,6 +3077,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButtonClickSfx
   _button: {fileID: 7609692729940345046}
   _sfxId: Button
+--- !u!114 &1272153563243738925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6596760417356843177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84c87626ee30d934189822cee4b97deb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoostButtonView
+  _button: {fileID: 7609692729940345046}
+  _background: {fileID: 6780898679588591543}
+  _label: {fileID: 8799098620911303144}
+  _onColor: {r: 1, g: 0.8, b: 0.28, a: 1}
+  _offColor: {r: 0.62, g: 0.62, b: 0.62, a: 1}
+  _onLabelColor: {r: 1, g: 1, b: 1, a: 1}
+  _offLabelColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
 --- !u!1 &6843461069055305574
 GameObject:
   m_ObjectHideFlags: 0
